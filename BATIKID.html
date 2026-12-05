@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SATRIA - Intelligent Batik Dashboard</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        satria: {
+                            gold: '#dbb13b',
+                            verified: '#56bca4',
+                            teal: '#2595a3',
+                            blue: '#304b7a',
+                            card: '#2f325d',
+                            bg: '#0a0e2b',
+                            muted: '#9ca3af'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* LUXURY HIGH-FIDELITY CUSTOM STYLES */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #070a1e; /* Warna dasar diselaraskan lebih deep */
+            
+            /* ANTI-FLAT: Kombinasi Multi-Layer Radial Glow + Corak Pola Batik Geometris Rapat */
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(37, 149, 163, 0.22), transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(219, 177, 59, 0.14), transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(48, 75, 122, 0.15), transparent 60%),
+                /* Corak Pola Batik Benang Mas Kustom Beresolusi Tinggi */
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg stroke='%23dbb13b' stroke-width='0.4' stroke-opacity='0.15' fill='none'%3E%3Cpath d='M40 0l40 40-40 40L0 40z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3Cpath d='M0 0l80 80M0 80L80 0'/%3E%3Cpath d='M40 10t10 10-10 10-10-10z'/%3E%3Cpath d='M40 50t10 10-10 10-10-10z'/%3E%3Cpath d='M10 40t10 10-10 10-10-10z'/%3E%3Cpath d='M50 40t10 10-10 10-10-10z'/%3E%3C/g%3E%3C/svg%3E");
+            
+            background-attachment: fixed;
+            overflow: hidden;
+        }
+
+        /* Ultimate Glassmorphism Panels */
+        .premium-card {
+            background: rgba(47, 50, 93, 0.35);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(48, 75, 122, 0.45);
+            box-shadow: 0 12px 40px -10px rgba(10, 14, 43, 0.5);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .premium-card:hover {
+            border-color: rgba(37, 149, 163, 0.6);
+            background: rgba(47, 50, 93, 0.45);
+            box-shadow: 0 20px 45px -5px rgba(37, 149, 163, 0.1);
+        }
+
+        /* High-tech Form Inputs */
+        .premium-input {
+            background: rgba(10, 14, 43, 0.6) !important;
+            border: 1px solid rgba(48, 75, 122, 0.6) !important;
+            color: #ffffff !important;
+            transition: all 0.3s ease;
+        }
+        .premium-input:focus {
+            border-color: #2595a3 !important;
+            box-shadow: 0 0 15px rgba(37, 149, 163, 0.25) !important;
+            outline: none;
+        }
+
+        /* Smart Sidebar Buttons */
+        .sidebar-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sidebar-btn.active {
+            background: linear-gradient(135deg, rgba(37, 149, 163, 0.3) 0%, rgba(48, 75, 122, 0.2) 100%);
+            border: 1px solid rgba(37, 149, 163, 0.5);
+            color: #56bca4;
+            font-weight: 700;
+        }
+        .sidebar-btn.ai-active {
+            background: linear-gradient(135deg, rgba(219, 177, 95, 0.25) 0%, rgba(47, 50, 93, 0.3) 100%);
+            border: 1px solid rgba(219, 177, 59, 0.5);
+            color: #dbb13b;
+        }
+
+        /* Glowing Effects */
+        .glow-gold { box-shadow: 0 0 25px rgba(219, 177, 59, 0.25); }
+        .glow-teal { box-shadow: 0 0 25px rgba(37, 149, 163, 0.3); }
+        .glow-verified { box-shadow: 0 0 25px rgba(86, 188, 164, 0.25); }
+
+        /* Animation Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-tab { animation: fadeIn 0.45s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
+
+        /* Custom Scrollbar for area scroll */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(48, 75, 122, 0.5); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(37, 149, 163, 0.6); }
+    </style>
+</head>
+<body class="h-screen flex text-white antialiased">
+
+    <aside class="w-[290px] h-full p-6 flex flex-col shrink-0 z-20">
+        <div class="premium-card w-full h-full rounded-[2.2rem] flex flex-col overflow-hidden relative">
+            <div class="p-8 flex items-center gap-4 border-b border-white/5 bg-black/10">
+                <img src="satriaLogo.jpeg" alt="SATRIA LOGO" class="w-11 h-11 object-cover rounded-xl border border-satria-gold/30 shadow-md">
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-widest text-white uppercase">SATRIA</h1>
+                    <p class="text-[9px] uppercase tracking-wider text-satria-gold font-bold">Merchant Admin</p>
+                </div>
+            </div>
+
+            <nav class="px-4 py-6 space-y-2 flex-grow overflow-y-auto" id="sidebar-nav">
+                <button onclick="switchTab('tab-A', this)" class="sidebar-btn active w-full flex items-center gap-4 px-5 py-3.5 rounded-2xl text-satria-muted hover:bg-white/5 hover:text-white font-medium text-sm border border-transparent">
+                    <i class="ph ph-squares-four text-xl"></i> Overview Bisnis
+                </button>
+                <button onclick="switchTab('tab-B', this)" class="sidebar-btn w-full flex items-center gap-4 px-5 py-3.5 rounded-2xl text-satria-muted hover:bg-white/5 hover:text-white font-medium text-sm border border-transparent">
+                    <i class="ph ph-package text-xl"></i> Inventaris & NFC
+                </button>
+                <button onclick="switchTab('tab-E', this)" class="sidebar-btn w-full flex items-center gap-4 px-5 py-3.5 rounded-2xl text-satria-muted hover:bg-white/5 hover:text-white font-medium text-sm border border-transparent">
+                    <i class="ph ph-receipt text-xl"></i> Laporan Keuangan
+                </button>
+                <button onclick="switchTab('tab-C', this)" class="sidebar-btn w-full flex items-center gap-4 px-5 py-3.5 rounded-2xl text-satria-muted hover:bg-white/5 hover:text-white font-medium text-sm border border-transparent">
+                    <i class="ph ph-chart-line-up text-xl"></i> Analitik Pasar
+                </button>
+                
+                <div class="pt-4 border-t border-white/5 my-2"></div>
+                
+                <button onclick="switchTab('tab-D', this)" class="sidebar-btn w-full flex items-center gap-4 px-5 py-3.5 rounded-2xl text-satria-gold border border-satria-gold/20 bg-satria-gold/5 font-bold text-sm hover:bg-satria-gold/10 transition-all duration-300">
+                    <i class="ph ph-sparkle text-xl animate-pulse"></i> AI Intelligence
+                </button>
+                <button onclick="switchTab('tab-F', this)" class="sidebar-btn w-full flex items-center gap-4 px-5 py-3.5 rounded-2xl text-satria-muted hover:bg-white/5 hover:text-white font-medium text-sm border border-transparent">
+                    <i class="ph ph-gear text-xl"></i> Pengaturan
+                </button>
+            </nav>
+
+            <div class="p-4 border-t border-white/5 bg-black/10">
+                <div class="bg-satria-bg/60 rounded-2xl p-3.5 flex items-center gap-3 border border-white/5 hover:border-satria-blue/40 transition duration-300 cursor-pointer">
+                    <img src="https://ui-avatars.com/api/?name=Batik+Berkah&background=dbb13b&color=000&rounded=true" class="w-9 h-9 border border-satria-gold/50 shadow-sm" alt="Avatar">
+                    <div class="truncate">
+                        <p class="text-xs font-bold text-white tracking-wide">Batik Berkah</p>
+                        <p class="text-[10px] text-satria-verified font-medium flex items-center gap-1 mt-0.5"><i class="ph ph-check-circle-fill"></i> PRO Merchant</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-grow flex flex-col h-full pr-6 py-6 overflow-hidden">
+        
+        <header class="h-20 flex items-center justify-between px-4 mb-2 shrink-0">
+            <div>
+                <h2 class="text-2xl font-extrabold text-white tracking-tight" id="header-title">Overview Bisnis</h2>
+                <p class="text-satria-muted text-xs mt-0.5 font-medium" id="header-desc">Data aktual operasional UMKM Anda.</p>
+            </div>
+            <div class="flex items-center gap-3.5">
+                <div class="premium-card px-4 py-2 rounded-xl text-satria-muted text-xs font-bold flex items-center gap-2">
+                    <i class="ph ph-calendar-blank text-base text-satria-teal"></i>
+                    <span id="header-date">—</span>
+                </div>
+                <div class="premium-card p-2.5 rounded-xl text-white hover:bg-satria-card/80 transition cursor-pointer relative flex items-center justify-center">
+                    <i class="ph ph-bell text-lg"></i>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full ring-2 ring-satria-bg"></span>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-grow overflow-y-auto rounded-[2rem] p-2 relative space-y-6" id="main-scroll">
+
+            <div id="tab-A" class="dash-tab block space-y-6 fade-in-tab">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
+                    <div class="premium-card p-6 rounded-[1.8rem] relative overflow-hidden group">
+                        <div class="w-11 h-11 rounded-xl bg-satria-blue/40 border border-satria-blue/60 flex items-center justify-center text-blue-400 mb-5"><i class="ph ph-cube text-2xl"></i></div>
+                        <p class="text-satria-muted text-[10px] font-bold uppercase tracking-wider">Produk Aktif</p>
+                        <h3 class="text-3xl font-extrabold mt-1 text-white tracking-tight" id="kpi-total">142</h3>
+                    </div>
+                    <div class="premium-card p-6 rounded-[1.8rem] relative overflow-hidden group">
+                        <div class="w-11 h-11 rounded-xl bg-satria-teal/20 border border-satria-teal/40 flex items-center justify-center text-satria-verified mb-5"><i class="ph ph-fingerprint text-2xl"></i></div>
+                        <p class="text-satria-muted text-[10px] font-bold uppercase tracking-wider">Scan Hari Ini</p>
+                        <h3 class="text-3xl font-extrabold mt-1 text-white tracking-tight">1,845</h3>
+                    </div>
+                    <div class="premium-card p-6 rounded-[1.8rem] border-satria-gold/30 relative overflow-hidden group">
+                        <div class="w-11 h-11 rounded-xl bg-satria-gold/10 border border-satria-gold/30 flex items-center justify-center text-satria-gold mb-5"><i class="ph ph-fire text-2xl"></i></div>
+                        <p class="text-satria-muted text-[10px] font-bold uppercase tracking-wider">Hot Leads</p>
+                        <h3 class="text-3xl font-extrabold mt-1 text-satria-gold tracking-tight">324</h3>
+                    </div>
+                    <div class="premium-card p-6 rounded-[1.8rem] relative overflow-hidden group">
+                        <div class="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-5"><i class="ph ph-chart-pie text-2xl"></i></div>
+                        <p class="text-satria-muted text-[10px] font-bold uppercase tracking-wider">Konversi</p>
+                        <h3 class="text-3xl font-extrabold mt-1 text-white tracking-tight">17.5%</h3>
+                    </div>
+                </div>
+                <div class="premium-card p-6 md:p-8 rounded-[2.2rem]">
+                    <h3 class="text-lg font-bold mb-6 text-white flex items-center gap-2"><i class="ph ph-activity text-satria-teal"></i> Performa Pemindaian Produk</h3>
+                    <div class="h-[340px]"><canvas id="chartOverview"></canvas></div>
+                </div>
+            </div>
+
+            <div id="tab-B" class="dash-tab hidden fade-in-tab space-y-6">
+                <div class="grid grid-cols-1 xl:grid-cols-5 gap-6">
+                    <div class="xl:col-span-3 premium-card p-8 md:p-10 rounded-[2.2rem]">
+                        <h3 class="text-lg font-bold mb-6 flex items-center gap-2.5 text-white"><i class="ph ph-plus-circle text-satria-teal text-xl"></i> Registrasi Produk Baru</h3>
+                        <div class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="text-[10px] font-bold text-satria-muted mb-2 block tracking-wider">NAMA MOTIF BATIK</label>
+                                    <input type="text" id="input-motif" class="w-full premium-input rounded-xl p-3.5 text-sm" placeholder="Contoh: Parang Barong">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold text-satria-muted mb-2 block tracking-wider">JENIS PENGERJAAN</label>
+                                    <select id="input-jenis" class="w-full premium-input rounded-xl p-3.5 text-sm appearance-none cursor-pointer">
+                                        <option class="bg-satria-card text-white">Batik Tulis Asli</option>
+                                        <option class="bg-satria-card text-white">Batik Cap</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-bold text-satria-muted mb-2 block tracking-wider">FILOSOFI & NARASI BUDAYA</label>
+                                <textarea id="input-filosofi" class="w-full premium-input rounded-xl p-3.5 text-sm h-24 resize-none" placeholder="Tulis sejarah, makna, atau filosofi mendalam motif kain ini..."></textarea>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 pt-1">
+                                <button onclick="document.getElementById('input-foto').click()" class="border border-dashed border-satria-blue hover:border-satria-teal p-5 rounded-xl flex flex-col items-center justify-center gap-1.5 transition duration-300 bg-black/20">
+                                    <i class="ph ph-camera text-2xl text-satria-muted"></i>
+                                    <span class="text-[10px] font-bold text-white">UPLOAD FOTO KAIN</span>
+                                    <input type="file" id="input-foto" class="hidden">
+                                </button>
+                                <button onclick="document.getElementById('input-video').click()" class="border border-dashed border-satria-blue hover:border-satria-teal p-5 rounded-xl flex flex-col items-center justify-center gap-1.5 transition duration-300 bg-black/20">
+                                    <i class="ph ph-video-camera text-2xl text-satria-muted"></i>
+                                    <span class="text-[10px] font-bold text-white">UPLOAD DOKUMENTASI VIDEO</span>
+                                    <input type="file" id="input-video" class="hidden">
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-2 premium-card p-8 md:p-10 rounded-[2.2rem] bg-gradient-to-b from-satria-card/40 to-satria-bg/80 relative overflow-hidden flex flex-col justify-between">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 bg-satria-teal/10 rounded-2xl flex items-center justify-center mx-auto text-satria-teal mb-3.5 border border-satria-teal/30 glow-teal"><i class="ph ph-cpu text-3xl"></i></div>
+                            <h3 class="font-bold text-xl text-white tracking-tight">NFC Security Binding</h3>
+                            <p class="text-[11px] text-satria-muted mt-0.5">Enkripsi Kriptografi Kultural Level 3</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-black/30 rounded-2xl border border-white/5">
+                                <p class="text-[9px] font-bold text-satria-teal tracking-widest uppercase mb-2">Langkah 1: Ambil Hardware UID</p>
+                                <input type="text" id="input-uid" oninput="checkUIDInput()" class="w-full premium-input rounded-lg p-2.5 text-center font-mono uppercase tracking-widest text-xs mb-2.5" placeholder="MENUNGGU SIGNAL HARDWARE">
+                                <button id="btn-read-uid" onclick="simulateReadUID()" class="w-full py-2.5 rounded-xl bg-white/5 text-[11px] font-bold border border-white/10 hover:bg-white/10 transition text-white flex items-center justify-center gap-2"><i class="ph ph-wifi-high text-base text-satria-teal"></i> AUTO-SCAN VIA WEB NFC API</button>
+                            </div>
+                            <div class="p-4 bg-black/30 rounded-2xl border border-white/5 opacity-30 grayscale transition-all duration-300" id="step-2-box">
+                                <p class="text-[9px] font-bold text-satria-gold tracking-widest uppercase mb-2">Langkah 2: Ambil Kriptografi Token</p>
+                                <div id="token-result" class="hidden mb-2.5 p-2.5 bg-satria-gold/10 rounded-lg border border-satria-gold/20 text-[10px] font-mono text-center text-satria-gold">satria.id/v/unique_hash_secure</div>
+                                <button id="btn-generate" onclick="simulateGenerate()" class="w-full py-2.5 rounded-xl bg-satria-teal text-[11px] font-bold text-white shadow-md glow-teal flex items-center justify-center gap-2" disabled><i class="ph ph-lock-key text-base"></i> GENERATE CLOUD SECURITY TOKEN</button>
+                            </div>
+                            <button id="btn-write" onclick="saveProduct()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-satria-gold to-amber-500 text-black font-extrabold uppercase tracking-wider text-xs hidden hover:scale-[1.02] active:scale-[0.98] transition-all glow-gold flex items-center justify-center gap-2"><i class="ph ph-broadcast text-lg"></i> KUNCI DATA & TULIS KE TAG CHIP</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="premium-card rounded-[2.2rem] overflow-hidden">
+                    <div class="p-6 border-b border-white/5 bg-black/10">
+                        <h3 class="font-bold text-white text-base flex items-center gap-2"><i class="ph ph-list-dashes text-satria-gold"></i> Inventaris Kain Terenkripsi</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-white/5 text-[10px] font-bold uppercase tracking-widest text-satria-muted">
+                                <tr><th class="p-5">Data Batik & Motif</th><th class="p-5">UID Chip Hardware</th><th class="p-5">Status Enkripsi</th><th class="p-5 text-center">Sertifikat Publik</th><th class="p-5 text-right">Aksi Manajemen</th></tr>
+                            </thead>
+                            <tbody id="product-list" class="divide-y divide-white/5 text-sm">
+                                <tr class="hover:bg-white/5 transition duration-200">
+                                    <td class="p-5"><p class="font-bold text-white text-base">Batik Megamendung</p><p class="text-xs text-satria-muted mt-0.5">Cap Tradisional Premium</p></td>
+                                    <td class="p-5 font-mono text-xs text-satria-teal uppercase tracking-widest">04:1A:2B:3C:4D:5E</td>
+                                    <td class="p-5"><span class="bg-satria-verified/10 text-satria-verified border border-satria-verified/20 px-2.5 py-1 rounded-xl text-xs font-semibold flex items-center w-max gap-1"><i class="ph ph-shield-check"></i> Terlindungi</span></td>
+                                    <td class="p-5 text-center"><a href="#" class="inline-flex w-9 h-9 items-center justify-center bg-white/5 rounded-xl text-satria-gold hover:bg-satria-gold hover:text-black transition duration-300"><i class="ph ph-arrow-square-out text-lg"></i></a></td>
+                                    <td class="p-5 text-right"><button class="w-9 h-9 rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition flex items-center justify-center ml-auto"><i class="ph ph-trash text-lg"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-E" class="dash-tab hidden fade-in-tab space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                    <div class="premium-card p-6 rounded-[1.8rem]">
+                        <p class="text-satria-muted text-[10px] font-bold uppercase tracking-wider mb-1">Pendapatan Kotor (Omzet)</p>
+                        <h3 class="text-2xl font-extrabold text-satria-gold tracking-tight" id="fin-kpi-omzet">Rp 0</h3>
+                    </div>
+                    <div class="premium-card p-6 rounded-[1.8rem] border-satria-verified/30 relative overflow-hidden">
+                        <i class="ph ph-trend-up absolute right-6 top-6 text-4xl text-satria-verified/10"></i>
+                        <p class="text-satria-muted text-[10px] font-bold uppercase tracking-wider mb-1">Estimasi Bersih (Profit 60%)</p>
+                        <h3 class="text-2xl font-extrabold text-satria-verified tracking-tight" id="fin-kpi-profit">Rp 0</h3>
+                    </div>
+                    <div class="premium-card p-6 rounded-[1.8rem]">
+                        <p class="text-satria-muted text-[10px] font-bold uppercase tracking-wider mb-1">Total Kuantitas Kain</p>
+                        <h3 class="text-2xl font-extrabold text-white tracking-tight" id="fin-kpi-qty">0 <span class="text-xs font-medium text-satria-muted uppercase tracking-normal">Pcs</span></h3>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                    <div class="premium-card p-8 rounded-[2.2rem] flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-base text-white mb-5 uppercase tracking-wide border-b border-white/5 pb-3">Input Registrasi Buku Kas</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="text-[10px] font-bold text-satria-muted mb-1.5 block tracking-wide">PERIODE BULAN PENJUALAN</label>
+                                    <select id="fin-input-bulan" class="w-full premium-input rounded-xl p-3.5 text-sm appearance-none font-medium cursor-pointer">
+                                        <option class="bg-satria-card">Mei 2026</option>
+                                        <option class="bg-satria-card">Juni 2026</option>
+                                        <option class="bg-satria-card">Juli 2026</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="text-[10px] font-bold text-satria-muted mb-1.5 block tracking-wide">VOLUME (PCS)</label>
+                                        <input type="number" id="fin-input-qty" class="w-full premium-input rounded-xl p-3.5 text-sm" placeholder="Cth: 20">
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-bold text-satria-muted mb-1.5 block tracking-wide">OMZET TOTAL (RP)</label>
+                                        <input type="number" id="fin-input-omzet" class="w-full premium-input rounded-xl p-3.5 text-sm" placeholder="Cth: 5000000">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="submitFinancialReport()" class="w-full py-3.5 mt-6 bg-gradient-to-r from-satria-teal to-blue-600 rounded-xl font-extrabold text-xs text-white uppercase tracking-wider glow-teal hover:opacity-95 active:scale-[0.99] transition-all">Simpan Pembukuan Kas</button>
+                    </div>
+                    <div class="xl:col-span-2 premium-card p-8 rounded-[2.2rem]">
+                        <h3 class="font-bold text-base text-white mb-5 uppercase tracking-wide">Visualisasi Bar Grafik Laba Rugi</h3>
+                        <div class="h-60"><canvas id="chartFinance"></canvas></div>
+                    </div>
+                </div>
+
+                <div class="premium-card p-6 md:p-8 rounded-[2.2rem]">
+                    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-5 mb-6 border-b border-white/5 pb-6">
+                        <div>
+                            <h3 class="font-bold text-base text-white flex items-center gap-2"><i class="ph ph-funnel text-satria-teal"></i> Filter Periodesasi & Log Finansial</h3>
+                            <p class="text-[11px] text-satria-muted mt-0.5">Saring riwayat kas berdasarkan parameter bulan atau jangka kalender.</p>
+                        </div>
+                        
+                        <div class="flex flex-wrap items-center gap-4 bg-black/20 p-3 rounded-2xl border border-white/5">
+                            <div class="flex flex-col">
+                                <span class="text-[9px] font-bold text-satria-muted mb-1 uppercase tracking-wider">Pilih Bulan</span>
+                                <select id="fin-filter-bulan" class="premium-input bg-satria-bg border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white cursor-pointer focus:outline-none">
+                                    <option>Semua Periode</option>
+                                    <option>Mei 2026</option>
+                                    <option>Juni 2026</option>
+                                    <option>Juli 2026</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-[9px] font-bold text-satria-muted mb-1 uppercase tracking-wider">Dari Tanggal</span>
+                                <input type="date" id="fin-filter-dari" class="premium-input bg-satria-bg border border-white/10 rounded-xl px-2 py-1 text-xs text-white cursor-pointer focus:outline-none" value="2026-05-01">
+                            </div>
+                            <div class="text-satria-muted text-xs self-end mb-2">s/d</div>
+                            <div class="flex flex-col">
+                                <span class="text-[9px] font-bold text-satria-muted mb-1 uppercase tracking-wider">Sampai Tanggal</span>
+                                <input type="date" id="fin-filter-sampai" class="premium-input bg-satria-bg border border-white/10 rounded-xl px-2 py-1 text-xs text-white cursor-pointer focus:outline-none" value="2026-06-30">
+                            </div>
+                            <button onclick="applyFinanceFilter()" class="px-5 py-2 bg-satria-teal hover:opacity-90 text-white font-bold text-xs rounded-xl transition shadow-md glow-teal self-end flex items-center gap-1.5 h-[34px]">
+                                <i class="ph ph-sliders text-sm"></i> Terapkan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-white/5 text-[10px] font-bold uppercase tracking-widest text-satria-muted">
+                                <tr><th class="p-4">Tanggal Log</th><th class="p-4">Bulan Buku</th><th class="p-4 text-center">Volume</th><th class="p-4 text-right">Omzet Kotor</th><th class="p-4 text-right">Laba Operasional (60%)</th><th class="p-4 text-right">Aksi</th></tr>
+                            </thead>
+                            <tbody id="fin-history-list" class="divide-y divide-white/5 text-xs text-white">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-C" class="dash-tab hidden fade-in-tab space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="premium-card p-8 rounded-[2.2rem]">
+                        <h3 class="font-bold text-base mb-6 text-white uppercase tracking-wide flex items-center gap-2"><i class="ph ph-map-pin text-satria-teal"></i> Top Lokasi Scan NFC</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold uppercase mb-2 text-white"><span>1. Yogyakarta</span><span class="text-satria-teal font-extrabold">45%</span></div>
+                                <div class="w-full bg-black/40 rounded-full h-2.5 overflow-hidden border border-white/5"><div class="bg-gradient-to-r from-satria-teal to-blue-400 h-full rounded-full glow-teal" style="width: 45%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold uppercase mb-2 text-white"><span>2. Jakarta</span><span class="text-satria-teal/80 font-extrabold">30%</span></div>
+                                <div class="w-full bg-black/40 rounded-full h-2.5 overflow-hidden border border-white/5"><div class="bg-gradient-to-r from-satria-teal to-blue-400 h-full rounded-full opacity-70" style="width: 30%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold uppercase mb-2 text-white"><span>3. Bali</span><span class="text-satria-teal/60 font-extrabold">15%</span></div>
+                                <div class="w-full bg-black/40 rounded-full h-2.5 overflow-hidden border border-white/5"><div class="bg-gradient-to-r from-satria-teal to-blue-400 h-full rounded-full opacity-40" style="width: 15%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2 premium-card p-8 rounded-[2.2rem]">
+                        <h3 class="font-bold text-base mb-6 text-white uppercase tracking-wide">Motif Terlaris (Berdasarkan Klik NFC Pasar)</h3>
+                        <div class="h-60"><canvas id="chartBar"></canvas></div>
+                    </div>
+                </div>
+                <div class="premium-card p-8 rounded-[2.2rem]">
+                    <h3 class="font-bold text-base mb-6 text-white uppercase tracking-wide">Pola Kepadatan Trafik Pemindaian Konsumen (Skala 24 Jam)</h3>
+                    <div class="h-64"><canvas id="chartTime"></canvas></div>
+                </div>
+            </div>
+
+            <div id="tab-D" class="dash-tab hidden fade-in-tab">
+                <div id="ai-diagnostic" class="premium-card p-8 md:p-12 rounded-[2.5rem] max-w-4xl mx-auto space-y-10">
+                    <div class="text-center border-b border-white/5 pb-8">
+                        <div class="w-20 h-20 bg-satria-gold/10 border border-satria-gold/30 rounded-[1.8rem] flex items-center justify-center text-satria-gold mb-5 mx-auto glow-gold"><i class="ph ph-brain text-4xl animate-pulse"></i></div>
+                        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">AI Market Diagnostic System</h2>
+                        <p class="text-satria-muted max-w-xl mx-auto text-xs mt-2 leading-relaxed">Sistem kecerdasan buatan menyerap **Data Riwayat Penjualan Real-time & Perilaku Scan**. Kuesioner ini berfungsi sebagai data validasi tambahan untuk mengunci fokus arah output.</p>
+                        
+                        <div class="mt-5 inline-flex items-center gap-2.5 bg-satria-teal/10 border border-satria-teal/20 px-4 py-2 rounded-xl text-xs font-semibold text-satria-verified">
+                            <span class="w-2 h-2 bg-satria-verified rounded-full animate-ping"></span>
+                            <i class="ph ph-plugs-connected text-sm"></i> Telemetri Dashboard Connected: 
+                            <span id="ai-telemetry-status" class="text-white font-extrabold">Mengkalkulasi state...</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-8" id="ai-questions-form">
+                    <!-- TELEMETRY PREVIEW: Data yang sudah dibaca sistem -->
+                        <div class="bg-black/30 border border-white/5 rounded-2xl p-5 space-y-3">
+                            <p class="text-[9px] font-bold text-satria-teal uppercase tracking-widest flex items-center gap-1.5"><i class="ph ph-database text-xs"></i> Data Telemetri Dashboard Terdeteksi Otomatis</p>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                <div class="bg-black/20 rounded-xl p-3 border border-white/5">
+                                    <p class="text-[9px] text-satria-muted uppercase tracking-wide">Total Omzet</p>
+                                    <p class="text-sm font-extrabold text-satria-gold mt-0.5" id="ai-preview-omzet">Rp 0</p>
+                                </div>
+                                <div class="bg-black/20 rounded-xl p-3 border border-white/5">
+                                    <p class="text-[9px] text-satria-muted uppercase tracking-wide">Scan Hari Ini</p>
+                                    <p class="text-sm font-extrabold text-satria-teal mt-0.5">1,845</p>
+                                </div>
+                                <div class="bg-black/20 rounded-xl p-3 border border-white/5">
+                                    <p class="text-[9px] text-satria-muted uppercase tracking-wide">Hot Leads</p>
+                                    <p class="text-sm font-extrabold text-satria-gold mt-0.5" id="ai-preview-leads">324</p>
+                                </div>
+                                <div class="bg-black/20 rounded-xl p-3 border border-white/5">
+                                    <p class="text-[9px] text-satria-muted uppercase tracking-wide">Motif #1</p>
+                                    <p class="text-sm font-extrabold text-satria-verified mt-0.5">Parang Barong</p>
+                                </div>
+                            </div>
+                            <p class="text-[9px] text-satria-muted">Sistem telah membaca data di atas. Jawab 5 pertanyaan berikut untuk melengkapi konteks yang tidak dapat dideteksi dari angka.</p>
+                        </div>
+
+                        <!-- PERTANYAAN 1 -->
+                        <div>
+                            <h3 class="text-sm font-bold text-white mb-1 uppercase tracking-wider flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-satria-blue/50 flex items-center justify-center text-[11px] border border-satria-blue shrink-0">1</span>
+                                Apa prioritas bisnis utama Anda dalam 30 hari ke depan?
+                            </h3>
+                            <p class="text-[10px] text-satria-muted mb-4 pl-8">Sistem sudah mendeteksi konversi 17.5% dan 324 Hot Leads — ke mana energi Anda difokuskan?</p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pl-2">
+                                <label class="cursor-pointer"><input type="radio" name="ai-goal" value="konversi" checked class="peer hidden"><div class="border border-white/10 bg-black/10 p-4 rounded-xl peer-checked:bg-satria-teal/20 peer-checked:border-satria-teal peer-checked:text-white text-satria-muted hover:bg-white/5 transition text-xs font-bold text-center uppercase tracking-wide">Konversi Hot Leads jadi Pembeli</div></label>
+                                <label class="cursor-pointer"><input type="radio" name="ai-goal" value="trafik" class="peer hidden"><div class="border border-white/10 bg-black/10 p-4 rounded-xl peer-checked:bg-satria-teal/20 peer-checked:border-satria-teal peer-checked:text-white text-satria-muted hover:bg-white/5 transition text-xs font-bold text-center uppercase tracking-wide">Naikkan Volume Scan & Jangkauan</div></label>
+                                <label class="cursor-pointer"><input type="radio" name="ai-goal" value="stok" class="peer hidden"><div class="border border-white/10 bg-black/10 p-4 rounded-xl peer-checked:bg-satria-teal/20 peer-checked:border-satria-teal peer-checked:text-white text-satria-muted hover:bg-white/5 transition text-xs font-bold text-center uppercase tracking-wide">Habiskan Stok, Putar Modal</div></label>
+                            </div>
+                        </div>
+
+                        <!-- PERTANYAAN 2 -->
+                        <div>
+                            <h3 class="text-sm font-bold text-white mb-1 uppercase tracking-wider flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-satria-blue/50 flex items-center justify-center text-[11px] border border-satria-blue shrink-0">2</span>
+                                Siapa pembeli yang paling sering datang ke galeri Anda?
+                            </h3>
+                            <p class="text-[10px] text-satria-muted mb-4 pl-8">Data scan menunjukkan trafik tertinggi dari Yogyakarta — siapa yang benar-benar membeli?</p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pl-2">
+                                <label class="cursor-pointer"><input type="radio" name="ai-segmen" value="wisatawan" checked class="peer hidden"><div class="border border-white/10 bg-black/10 p-4 rounded-xl peer-checked:bg-satria-teal/20 peer-checked:border-satria-teal peer-checked:text-white text-satria-muted hover:bg-white/5 transition text-xs font-bold text-center uppercase tracking-wide">Wisatawan & Komunitas Lokal</div></label>
+                                <label class="cursor-pointer"><input type="radio" name="ai-segmen" value="korporat" class="peer hidden"><div class="border border-white/10 bg-black/10 p-4 rounded-xl peer-checked:bg-satria-teal/20 peer-checked:border-satria-teal peer-checked:text-white text-satria-muted hover:bg-white/5 transition text-xs font-bold text-center uppercase tracking-wide">Korporat & Pembelian Seragam</div></label>
+                                <label class="cursor-pointer"><input type="radio" name="ai-segmen" value="kolektor" class="peer hidden"><div class="border border-white/10 bg-black/10 p-4 rounded-xl peer-checked:bg-satria-teal/20 peer-checked:border-satria-teal peer-checked:text-white text-satria-muted hover:bg-white/5 transition text-xs font-bold text-center uppercase tracking-wide">Kolektor & Pembeli Ekspor</div></label>
+                            </div>
+                        </div>
+
+                        <!-- PERTANYAAN 3 -->
+                        <div>
+                            <h3 class="text-sm font-bold text-white mb-1 uppercase tracking-wider flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-satria-blue/50 flex items-center justify-center text-[11px] border border-satria-blue shrink-0">3</span>
+                                Bagaimana kondisi stok Parang Barong saat ini?
+                            </h3>
+                            <p class="text-[10px] text-satria-muted mb-4 pl-8">Motif ini memuncaki scan pasar dengan 850 klik — sistem perlu tahu ketersediaannya untuk rekomendasi produksi.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pl-2">
+                                <label class="cursor-pointer"><input type="radio" name="ai-stok" value="habis" checked class="peer hidden"><div class="border border-white/10 bg-black/10 p-4 rounded-xl peer-checked:bg-satria-teal/20 peer-checked:border-satria-teal peer-checked:text-white text-satria-muted hover:bg-white/5 transition text-xs font-bold text-center uppercase tracking-wide">Hampir Habis / Habis</div></label>
+                                <label class="cursor-pointer"><input type="radio" name="ai-stok" value="cukup" class="peer hidden"><div class="border border-white/10 bg-black/10 p-4 rounded-xl peer-checked:bg-satria-teal/20 peer-checked:border-satria-teal peer-checked:text-white text-satria-muted hover:bg-white/5 transition text-xs font-bold text-center uppercase tracking-wide">Stok Masih Cukup (5–15 pcs)</div></label>
+                                <label class="cursor-pointer"><input type="radio" name="ai-stok" value="menumpuk" class="peer hidden"><div class="border border-white/10 bg-black/10 p-4 rounded-xl peer-checked:bg-satria-teal/20 peer-checked:border-satria-teal peer-checked:text-white text-satria-muted hover:bg-white/5 transition text-xs font-bold text-center uppercase tracking-wide">Stok Menumpuk (15 pcs+)</div></label>
+                            </div>
+                        </div>
+
+                        <!-- PERTANYAAN 4 -->
+                        <div>
+                            <h3 class="text-sm font-bold text-white mb-1 uppercase tracking-wider flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-satria-blue/50 flex items-center justify-center text-[11px] border border-satria-blue shrink-0">4</span>
+                                Di mana Anda aktif berjualan selain galeri fisik?
+                            </h3>
+                            <p class="text-[10px] text-satria-muted mb-4 pl-8">Trafik scan pukul 18:00–21:00 tinggi — sistem akan menyesuaikan rekomendasi saluran distribusi digital Anda.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pl-2">
+                                <label class="cursor-pointer"><input type="radio" name="ai-channel" value="sosmed" checked class="peer hidden"><div class="border border-white/10 bg-black/10 p-4 rounded-xl peer-checked:bg-satria-teal/20 peer-checked:border-satria-teal peer-checked:text-white text-satria-muted hover:bg-white/5 transition text-xs font-bold text-center uppercase tracking-wide">Instagram / TikTok Aktif</div></label>
+                                <label class="cursor-pointer"><input type="radio" name="ai-channel" value="marketplace" class="peer hidden"><div class="border border-white/10 bg-black/10 p-4 rounded-xl peer-checked:bg-satria-teal/20 peer-checked:border-satria-teal peer-checked:text-white text-satria-muted hover:bg-white/5 transition text-xs font-bold text-center uppercase tracking-wide">Marketplace (Tokopedia/Shopee)</div></label>
+                                <label class="cursor-pointer"><input type="radio" name="ai-channel" value="offline" class="peer hidden"><div class="border border-white/10 bg-black/10 p-4 rounded-xl peer-checked:bg-satria-teal/20 peer-checked:border-satria-teal peer-checked:text-white text-satria-muted hover:bg-white/5 transition text-xs font-bold text-center uppercase tracking-wide">Galeri Fisik Saja</div></label>
+                            </div>
+                        </div>
+
+                        <!-- PERTANYAAN 5 -->
+                        <div>
+                            <h3 class="text-sm font-bold text-white mb-1 uppercase tracking-wider flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-satria-blue/50 flex items-center justify-center text-[11px] border border-satria-blue shrink-0">5</span>
+                                Kendala terbesar yang Anda rasakan saat ini?
+                            </h3>
+                            <p class="text-[10px] text-satria-muted mb-4 pl-8">Ini menentukan pilar mana yang diprioritaskan sistem dalam roadmap 30 hari Anda.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pl-2">
+                                <label class="cursor-pointer"><input type="radio" name="ai-kendala" value="edukasi" checked class="peer hidden"><div class="border border-white/10 bg-black/10 p-4 rounded-xl peer-checked:bg-satria-teal/20 peer-checked:border-satria-teal peer-checked:text-white text-satria-muted hover:bg-white/5 transition text-xs font-bold text-center uppercase tracking-wide">Konsumen Belum Paham NFC</div></label>
+                                <label class="cursor-pointer"><input type="radio" name="ai-kendala" value="modal" class="peer hidden"><div class="border border-white/10 bg-black/10 p-4 rounded-xl peer-checked:bg-satria-teal/20 peer-checked:border-satria-teal peer-checked:text-white text-satria-muted hover:bg-white/5 transition text-xs font-bold text-center uppercase tracking-wide">Modal & Arus Kas Terbatas</div></label>
+                                <label class="cursor-pointer"><input type="radio" name="ai-kendala" value="persaingan" class="peer hidden"><div class="border border-white/10 bg-black/10 p-4 rounded-xl peer-checked:bg-satria-teal/20 peer-checked:border-satria-teal peer-checked:text-white text-satria-muted hover:bg-white/5 transition text-xs font-bold text-center uppercase tracking-wide">Persaingan Batik Imitasi</div></label>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 text-center">
+                            <button id="btn-process-ai" onclick="processAiAnalysis()" class="w-full md:w-3/4 mx-auto py-4 bg-gradient-to-r from-satria-gold to-amber-500 text-black font-extrabold uppercase tracking-widest text-xs rounded-xl transition transform hover:scale-[1.01] active:scale-[0.99] glow-gold flex items-center justify-center gap-2">
+                                <i class="ph ph-lightning text-base"></i> ANALISIS DATA & VALIDASI KONTEKS
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ai-results" class="hidden space-y-6 max-w-4xl mx-auto mt-2">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="premium-card p-5 rounded-2xl md:col-span-2 flex items-center gap-4 border-l-4 border-l-satria-gold">
+                            <div class="w-12 h-12 rounded-xl bg-satria-gold/10 flex items-center justify-center text-satria-gold shrink-0"><i class="ph ph-sparkle text-2xl"></i></div>
+                            <div>
+                                <h4 class="font-bold text-white text-xs uppercase tracking-wider">Status Analisis Real-Time Pasar</h4>
+                                <p class="text-xs text-gray-300 mt-0.5 leading-relaxed" id="ai-executive-summary">Membaca telemetry database state...</p>
+                            </div>
+                        </div>
+                        <div class="premium-card p-5 rounded-2xl flex flex-col justify-center items-center text-center">
+                            <div class="text-3xl font-extrabold text-satria-verified tracking-tight" id="ai-health-score">85/100</div>
+                            <div class="text-[9px] text-satria-muted uppercase font-bold tracking-widest mt-0.5">Health Score Bisnis UMKM</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="premium-card p-6 rounded-[1.8rem] flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="p-2.5 rounded-xl bg-satria-teal/10 text-satria-teal border border-satria-teal/20"><i class="ph ph-megaphone text-xl"></i></span>
+                                    <span class="text-[9px] font-bold uppercase bg-satria-teal/20 text-satria-verified px-2.5 py-0.5 rounded-full">Pilar Pemasaran</span>
+                                </div>
+                                <h3 class="text-base font-bold text-white mb-2 uppercase tracking-wide" id="ai-pilar1-title">Lokasi & Pola Konversi</h3>
+                                <p class="text-xs text-gray-400 leading-relaxed" id="ai-pilar1-desc">Memproses...</p>
+                            </div>
+                            <div class="mt-5 pt-3.5 border-t border-white/5 text-[10px] text-satria-gold font-mono flex items-center gap-1.5"><i class="ph ph-lightbulb"></i> Taktik: Target pasar utama titik scan tertinggi Jogja (45%).</div>
+                        </div>
+                        <div class="premium-card p-6 rounded-[1.8rem] flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="p-2.5 rounded-xl bg-satria-gold/10 text-satria-gold border border-satria-gold/20"><i class="ph ph-factory text-xl"></i></span>
+                                    <span class="text-[9px] font-bold uppercase bg-satria-gold/20 text-satria-gold px-2.5 py-0.5 rounded-full">Pilar Produksi</span>
+                                </div>
+                                <h3 class="text-base font-bold text-white mb-2 uppercase tracking-wide">Alokasi Stok & Varian</h3>
+                                <p class="text-xs text-gray-400 leading-relaxed" id="ai-pilar2-desc">Memproses...</p>
+                            </div>
+                            <div class="mt-5 pt-3.5 border-t border-white/5 text-[10px] text-satria-verified font-mono flex items-center gap-1.5"><i class="ph ph-check-square"></i> Fokus: Restock bermargin tinggi Parang Barong.</div>
+                        </div>
+                        <div class="premium-card p-6 rounded-[1.8rem] flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="p-2.5 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20"><i class="ph ph-fingerprint-simple text-xl"></i></span>
+                                    <span class="text-[9px] font-bold uppercase bg-purple-500/20 text-purple-300 px-2.5 py-0.5 rounded-full">Teknologi NFC</span>
+                                </div>
+                                <h3 class="text-base font-bold text-white mb-2 uppercase tracking-wide">Edukasi & Interaksi</h3>
+                                <p class="text-xs text-gray-400 leading-relaxed">Pola trafik menumpuk di pukul 18:00 - 21:00 (malam). Tempatkan petunjuk scan visual mikro berwarna emas ukuran 2x2 cm langsung di hangtag luar baju agar konsumen malam hari tidak ragu memindai keaslian kain.</p>
+                            </div>
+                            <div class="mt-5 pt-3.5 border-t border-white/5 text-[10px] text-purple-400 font-mono flex items-center gap-1.5"><i class="ph ph-device-mobile"></i> Target: Kenaikan retensi interaksi scan harian +30%.</div>
+                        </div>
+                        <div class="premium-card p-6 rounded-[1.8rem] flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="p-2.5 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20"><i class="ph ph-chart-line text-xl"></i></span>
+                                    <span class="text-[9px] font-bold uppercase bg-blue-500/20 text-blue-300 px-2.5 py-0.5 rounded-full">Finansial Skala</span>
+                                </div>
+                                <h3 class="text-base font-bold text-white mb-2 uppercase tracking-wide">Efisiensi Kas Operasional</h3>
+                                <p class="text-xs text-gray-400 leading-relaxed" id="ai-pilar4-desc">Memproses...</p>
+                            </div>
+                            <div class="mt-5 pt-3.5 border-t border-white/5 text-[10px] text-blue-400 font-mono flex items-center gap-1.5"><i class="ph ph-shield-check"></i> Parameter: Akuntansi laba kotor vs margin profit terverifikasi.</div>
+                        </div>
+                    </div>
+
+                    <div class="premium-card p-6 md:p-8 rounded-[2.2rem]">
+                        <h3 class="text-lg font-bold text-white mb-6 uppercase tracking-wide flex items-center gap-2"><i class="ph ph-calendar text-satria-gold"></i> Roadmap Aksi Penyesuaian Strategi 30 Hari</h3>
+                        <div class="relative border-l border-satria-blue pl-6 ml-3 space-y-6 text-xs">
+                            <div class="relative">
+                                <span class="absolute -left-[30px] top-0.5 w-3 h-3 rounded-full bg-satria-gold glow-gold ring-4 ring-satria-bg"></span>
+                                <h4 class="font-bold text-white uppercase tracking-wider text-xs">Hari 1 - 7: Pengamanan Kas & Validasi Awal</h4>
+                                <p class="text-gray-400 mt-1 leading-relaxed">Cetak hangtag instruksi scan. Gunakan sistem pre-order khusus produk bermargin tertinggi di atas Rp500.000 untuk memutar kembali arus kas operasional penjahit.</p>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute -left-[30px] top-0.5 w-3 h-3 rounded-full bg-satria-teal glow-teal ring-4 ring-satria-bg"></span>
+                                <h4 class="font-bold text-white uppercase tracking-wider text-xs">Hari 8 - 21: Eksekusi Target Parameter Pilihan User</h4>
+                                <p class="text-gray-400 mt-1 leading-relaxed" id="ai-roadmap-step2">Memproses data form input parameter...</p>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute -left-[30px] top-0.5 w-3 h-3 rounded-full bg-satria-blue ring-4 ring-satria-bg"></span>
+                                <h4 class="font-bold text-white uppercase tracking-wider text-xs">Hari 22 - 30: Audit Data Telemetri Baru</h4>
+                                <p class="text-gray-400 mt-1 leading-relaxed">Buka kembali tab Analitik Pasar dan Laporan Keuangan SATRIA.ID untuk mengukur pergeseran grafik penjualan pasca eksekusi taktis AI.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="resetAi()" class="text-satria-muted hover:text-white mx-auto flex items-center justify-center font-bold text-xs uppercase tracking-widest pt-4 gap-2 transition"><i class="ph ph-arrow-counter-clockwise"></i> Reset Diagnostic Engine</button>
+                </div>
+            </div>
+
+            <div id="tab-F" class="dash-tab hidden fade-in-tab space-y-6">
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                    <div class="xl:col-span-2 space-y-6">
+                        <div class="premium-card p-6 md:p-8 rounded-[2.2rem]">
+                            <h3 class="text-base font-bold text-white mb-6 uppercase tracking-wide border-b border-white/5 pb-4 flex items-center gap-2"><i class="ph ph-storefront text-satria-gold"></i> Profil Identitas Merchant UMKM</h3>
+                            <div class="flex flex-col sm:flex-row gap-6">
+                                <div class="shrink-0 text-center mx-auto sm:mx-0">
+                                    <div class="w-28 h-28 rounded-2xl bg-black/40 border border-dashed border-satria-blue flex flex-col items-center justify-center text-satria-muted hover:border-satria-teal hover:text-satria-teal transition cursor-pointer relative overflow-hidden group">
+                                        <img src="https://ui-avatars.com/api/?name=Batik+Berkah&background=dbb13b&color=000&size=112" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-10 transition duration-300" alt="Identity Logo">
+                                        <i class="ph ph-camera-plus text-2xl z-10"></i>
+                                        <span class="text-[9px] font-bold mt-1 z-10">CHANGE LOGO</span>
+                                    </div>
+                                </div>
+                                <div class="flex-grow space-y-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="text-[10px] font-bold text-satria-muted mb-1.5 block">NAMA MERCHANT / TOKO</label>
+                                            <input type="text" class="w-full premium-input rounded-xl p-3 text-xs font-medium" value="Batik Berkah Yogyakarta">
+                                        </div>
+                                        <div>
+                                            <label class="text-[10px] font-bold text-satria-muted mb-1.5 block">KATEGORI USAHA</label>
+                                            <select class="w-full premium-input rounded-xl p-3 text-xs appearance-none cursor-pointer">
+                                                <option class="bg-satria-card">Fashion & Pakaian Tradisional</option>
+                                                <option class="bg-satria-card">Kriya & Kerajinan Kultural</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-bold text-satria-muted mb-1.5 block">DESKRIPSI PUBLIK HALAMAN CONSUMER SCAN</label>
+                                        <textarea class="w-full premium-input rounded-xl p-3 text-xs h-16 resize-none">Memproduksi karya batik tulis klasik premium sejak 1998. Menjaga otentisitas nilai leluhur melalui canting dan malam alami.</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="premium-card p-6 md:p-8 rounded-[2.2rem]">
+                            <h3 class="text-base font-bold text-white mb-6 uppercase tracking-wide border-b border-white/5 pb-4 flex items-center gap-2"><i class="ph ph-shield-check text-satria-verified"></i> Proteksi Enkripsi NFC Security</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 bg-black/20 rounded-xl border border-white/5">
+                                    <div>
+                                        <h4 class="text-white font-bold text-xs tracking-wide">Anti-Cloning Protection System</h4>
+                                        <p class="text-[11px] text-satria-muted mt-0.5">Otomatis kunci & blokir chip NFC jika terbaca kloning ganda paksa.</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer">
+                                        <div class="w-10 h-5.5 bg-satria-blue peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-satria-verified"></div>
+                                    </label>
+                                </div>
+                                <div class="flex items-center justify-between p-4 bg-black/20 rounded-xl border border-white/5">
+                                    <div>
+                                        <h4 class="text-white font-bold text-xs tracking-wide">PIN Master Override Configuration</h4>
+                                        <p class="text-[11px] text-satria-muted mt-0.5">Digunakan sebagai autentikasi saat menimpa/menghapus data chip lama.</p>
+                                    </div>
+                                    <button class="px-4 py-2 bg-white/5 hover:bg-white/10 text-white text-[10px] font-bold rounded-xl border border-white/10 transition">UBAH PIN MASTER</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="premium-card p-6 rounded-[2.2rem]">
+                            <h3 class="text-base font-bold text-white mb-5 uppercase tracking-wide border-b border-white/5 pb-3">Notifikasi & System Alert</h3>
+                            <div class="space-y-4 text-xs">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-300 font-medium">Laporan Ringkasan Kas via Email</span>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer">
+                                        <div class="w-9 h-5 bg-satria-blue rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-satria-gold"></div>
+                                    </label>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-300 font-medium">Alert Minimum Stok Kain (&lt; 10 Pcs)</span>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer">
+                                        <div class="w-9 h-5 bg-satria-blue rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-satria-gold"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="premium-card p-6 rounded-[2.2rem]">
+                            <h3 class="text-base font-bold text-white mb-5 uppercase tracking-wide border-b border-white/5 pb-3">Integrasi Pihak Ketiga</h3>
+                            <div class="space-y-3">
+                                <div class="p-4 rounded-xl bg-[#25D366]/10 border border-[#25D366]/20 flex items-center gap-3.5">
+                                    <i class="ph ph-whatsapp-logo text-3xl text-[#25D366]"></i>
+                                    <div class="flex-grow">
+                                        <p class="text-xs font-bold text-white tracking-wide">WhatsApp Order Bot</p>
+                                        <p class="text-[10px] text-[#25D366] font-medium">Connected (0812-XXXX-1234)</p>
+                                    </div>
+                                    <i class="ph ph-check-circle-fill text-lg text-[#25D366]"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end pt-2 pb-8">
+                    <button onclick="simulateSaveSettings()" class="px-7 py-3.5 bg-satria-teal rounded-xl font-extrabold text-xs text-white uppercase tracking-wider shadow-md glow-teal hover:opacity-95 transition flex items-center gap-2">
+                        <i class="ph ph-floppy-disk text-lg"></i> Simpan Pengaturan Dashboard
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <div id="toast" class="fixed bottom-8 right-8 premium-card border-l-4 border-l-satria-verified text-white px-6 py-4 rounded-2xl shadow-2xl z-50 transform translate-y-32 opacity-0 transition-all duration-500 flex items-center gap-4">
+        <div class="w-9 h-9 bg-satria-verified/20 rounded-full flex items-center justify-center text-satria-verified shadow-sm"><i class="ph ph-check-bold text-lg"></i></div>
+        <div>
+            <p class="font-bold text-xs uppercase tracking-wide">Operasi Berhasil</p>
+            <p id="toast-msg" class="text-[11px] text-satria-muted mt-0.5">Laporan transaksi tersimpan.</p>
+        </div>
+    </div>
+
+    <script>
+        const titles = { 'tab-A': 'Overview Bisnis', 'tab-B': 'Inventaris & Security', 'tab-E': 'Laporan Keuangan', 'tab-C': 'Analitik Pasar', 'tab-D': 'AI Intelligence', 'tab-F': 'Pengaturan Sistem' };
+        const descs = { 'tab-A': 'Metrik real-time analisis performa operasional usaha Anda.', 'tab-B': 'Registrasi varian produk budaya dan binding hardware enkripsi chip NFC.', 'tab-E': 'Pencatatan kas kas masuk penjualan, omzet bersih, dan periodesasi reaktif.', 'tab-C': 'Data perilaku pemindaian kain dan geografi interaksi konsumen.', 'tab-D': 'Mesin asisten cerdas pilar analisis taktis penyesuaian pasar.', 'tab-F': 'Konfigurasi identitas UMKM merchant, keamanan master, dan integrasi webhook.' };
+        
+        // --- REACTIVE STATE MANAGEMENT DATABASE ---
+        let financialData = [
+            { id: 1, tanggal: '2026-05-12', bulan: 'Mei 2026', qty: 50, omzet: 15000000, profit: 9000000 },
+            { id: 2, tanggal: '2026-05-20', bulan: 'Mei 2026', qty: 32, omzet: 8500000, profit: 5100000 }
+        ];
+
+        let chartFinanceInstance = null;
+        let chartsInitialized = false;
+
+        function updateTelemetryStatus() {
+            const telemetryText = document.getElementById('ai-telemetry-status');
+            if(telemetryText) {
+                let totalOmzet = financialData.reduce((sum, item) => sum + item.omzet, 0);
+                let totalQty = financialData.reduce((sum, item) => sum + item.qty, 0);
+                let uniqueMonths = [...new Set(financialData.map(item => item.bulan))].length;
+                telemetryText.innerText = `${totalQty} Pcs Terjual | ${uniqueMonths} Periode Terbaca | Rp ${totalOmzet.toLocaleString('id-ID')}`;
+                // Sinkronisasi preview omzet di form AI dengan data laporan keuangan
+                const previewOmzet = document.getElementById('ai-preview-omzet');
+                if(previewOmzet) previewOmzet.innerText = `Rp ${totalOmzet.toLocaleString('id-ID')}`;
+            }
+        }
+
+        // --- SPA NAVIGATION ROUTING SYSTEM ---
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.dash-tab').forEach(el => el.classList.replace('block', 'hidden'));
+            document.getElementById(tabId).classList.replace('hidden', 'block');
+            document.getElementById('header-title').innerText = titles[tabId];
+            document.getElementById('header-desc').innerText = descs[tabId];
+
+            document.querySelectorAll('.sidebar-btn').forEach(b => {
+                b.className = 'sidebar-btn w-full flex items-center gap-4 px-5 py-3.5 rounded-2xl text-satria-muted hover:bg-white/5 hover:text-white font-medium text-sm border border-transparent transition-all duration-200';
+                if(b.innerHTML.includes('ph-sparkle')) b.classList.add('text-satria-gold', 'bg-satria-gold/5', 'border-satria-gold/20');
+            });
+
+            if(tabId === 'tab-D') {
+                btn.className = 'sidebar-btn ai-active active w-full flex items-center gap-4 px-5 py-3.5 rounded-2xl text-satria-gold font-bold text-sm shadow-md glow-gold';
+                updateTelemetryStatus();
+            } else {
+                btn.className = 'sidebar-btn active w-full flex items-center gap-4 px-5 py-3.5 rounded-2xl text-satria-verified font-bold text-sm shadow-md glow-teal';
+            }
+
+            document.getElementById('main-scroll').scrollTo({top:0, behavior:'smooth'});
+        }
+
+        // --- RENDER FINANCIAL TABLES & GRAPHS COHESIVELY ---
+        function renderFinanceSection(dataToRender) {
+            const container = document.getElementById('fin-history-list');
+            container.innerHTML = '';
+            
+            if(dataToRender.length === 0) {
+                container.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-satria-muted font-medium">Tidak ditemukan data pembukuan kas pada jangka periode ini.</td></tr>`;
+            } else {
+                dataToRender.forEach(item => {
+                    const dateObj = new Date(item.tanggal);
+                    const formattedDate = dateObj.getDate() + ' ' + dateObj.toLocaleString('id-ID', { month: 'short' }) + ' ' + dateObj.getFullYear();
+                    
+                    const row = `
+                        <tr class="hover:bg-white/5 transition duration-150">
+                            <td class="p-4 text-satria-muted font-mono">${formattedDate}</td>
+                            <td class="p-4 font-bold text-white">${item.bulan}</td>
+                            <td class="p-4 text-center font-semibold text-gray-200">${item.qty} Pcs</td>
+                            <td class="p-4 text-right text-satria-gold font-bold">Rp ${item.omzet.toLocaleString('id-ID')}</td>
+                            <td class="p-4 text-right text-satria-verified font-bold">Rp ${item.profit.toLocaleString('id-ID')}</td>
+                            <td class="p-4 text-right">
+                                <button onclick="deleteFinanceRecord(${item.id})" class="w-7 h-7 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition flex items-center justify-center ml-auto">
+                                    <i class="ph ph-trash"></i>
+                                </button>
+                            </td>
+                        </tr>`;
+                    container.insertAdjacentHTML('beforeend', row);
+                });
+            }
+
+            let totalOmzet = 0, totalProfit = 0, totalQty = 0;
+            dataToRender.forEach(item => {
+                totalOmzet += item.omzet;
+                totalProfit += item.profit;
+                totalQty += item.qty;
+            });
+
+            document.getElementById('fin-kpi-omzet').innerText = "Rp " + totalOmzet.toLocaleString('id-ID');
+            document.getElementById('fin-kpi-profit').innerText = "Rp " + totalProfit.toLocaleString('id-ID');
+            document.getElementById('fin-kpi-qty').innerHTML = `${totalQty} <span class="text-xs font-semibold text-satria-muted uppercase tracking-normal">Pcs</span>`;
+
+            let monthlyGroup = {};
+            dataToRender.forEach(item => {
+                if(!monthlyGroup[item.bulan]) {
+                    monthlyGroup[item.bulan] = { omzet: 0, profit: 0 };
+                }
+                monthlyGroup[item.bulan].omzet += item.omzet;
+                monthlyGroup[item.bulan].profit += item.profit;
+            });
+
+            let chartLabels = Object.keys(monthlyGroup);
+            let chartOmzetData = chartLabels.map(b => monthlyGroup[b].omzet);
+            let chartProfitData = chartLabels.map(b => monthlyGroup[b].profit);
+
+            if(chartFinanceInstance) {
+                chartFinanceInstance.data.labels = chartLabels;
+                chartFinanceInstance.data.datasets[0].data = chartOmzetData;
+                chartFinanceInstance.data.datasets[1].data = chartProfitData;
+                chartFinanceInstance.update();
+            }
+
+            updateTelemetryStatus();
+        }
+
+        // --- SUBMIT BOOKKEEPING REGISTRATION ---
+        function submitFinancialReport() {
+            const qtyInput = document.getElementById('fin-input-qty').value;
+            const omzetInput = document.getElementById('fin-input-omzet').value;
+            const bulanInput = document.getElementById('fin-input-bulan').value;
+            
+            if(!qtyInput || !omzetInput) {
+                alert("Mohon isi seluruh parameter Qty Terjual dan Omzet Kotor!");
+                return;
+            }
+
+            const qty = parseInt(qtyInput);
+            const omzet = parseInt(omzetInput);
+            const profit = omzet * 0.6; // 60% standard profit baseline
+            
+            let tanggalDibuat = '2026-05-24';
+            if(bulanInput.includes('Juni')) tanggalDibuat = '2026-06-15';
+            if(bulanInput.includes('Juli')) tanggalDibuat = '2026-07-15';
+
+            const newRecord = {
+                id: Date.now(),
+                tanggal: tanggalDibuat,
+                bulan: bulanInput,
+                qty: qty,
+                omzet: omzet,
+                profit: profit
+            };
+
+            financialData.unshift(newRecord);
+            document.getElementById('fin-input-qty').value = '';
+            document.getElementById('fin-input-omzet').value = '';
+
+            renderFinanceSection(financialData);
+            showToast(`Log Buku Kas Periode ${bulanInput} Ditambahkan Berhasil!`);
+        }
+
+        function applyFinanceFilter() {
+            const filterBulan = document.getElementById('fin-filter-bulan').value;
+            const dariTgl = document.getElementById('fin-filter-dari').value;
+            const sampaiTgl = document.getElementById('fin-filter-sampai').value;
+
+            let filteredResults = financialData.filter(item => {
+                let cocokBulan = (filterBulan === 'Semua Periode') || (item.bulan === filterBulan);
+                let itemDate = new Date(item.tanggal);
+                let startDate = dariTgl ? new Date(dariTgl) : null;
+                let endDate = sampaiTgl ? new Date(sampaiTgl) : null;
+                
+                if(startDate) startDate.setHours(0,0,0,0);
+                if(endDate) endDate.setHours(23,59,59,999);
+                itemDate.setHours(0,0,0,0);
+
+                let cocokTanggal = true;
+                if(startDate && itemDate < startDate) cocokTanggal = false;
+                if(endDate && itemDate > endDate) cocokTanggal = false;
+
+                return cocokBulan && cocokTanggal;
+            });
+
+            const targetTable = document.getElementById('fin-history-list');
+            targetTable.style.opacity = '0.2';
+            
+            setTimeout(() => {
+                targetTable.style.opacity = '1';
+                renderFinanceSection(filteredResults);
+                showToast(`Filter Sinkronisasi Berhasil Diterapkan.`);
+            }, 400);
+        }
+
+        function deleteFinanceRecord(id) {
+            financialData = financialData.filter(item => item.id !== id);
+            renderFinanceSection(financialData);
+            showToast('Satu record buku kas berhasil dihapus!');
+        }
+
+        // --- ADAPTIVE AI ENGINE DIAGNOSTIC SIMULATION ---
+        function processAiAnalysis() {
+            const diag = document.getElementById('ai-diagnostic');
+            const res = document.getElementById('ai-results');
+            const btn = document.getElementById('btn-process-ai');
+
+            // Baca pilihan 5 pertanyaan validasi
+            const selectedGoal     = document.querySelector('input[name="ai-goal"]:checked').value;
+            const selectedSegmen   = document.querySelector('input[name="ai-segmen"]:checked').value;
+            const selectedStok     = document.querySelector('input[name="ai-stok"]:checked').value;
+            const selectedChannel  = document.querySelector('input[name="ai-channel"]:checked').value;
+            const selectedKendala  = document.querySelector('input[name="ai-kendala"]:checked').value;
+
+            // Baca data real dari dashboard (Laporan Keuangan)
+            let totalOmzet        = financialData.reduce((sum, item) => sum + item.omzet, 0);
+            let totalQty          = financialData.reduce((sum, item) => sum + item.qty, 0);
+            let totalProfit       = Math.round(totalOmzet * 0.6);
+            let omzetBulanTerakhir = financialData.length > 0 ? financialData[0].omzet : 0;
+            let bulanTerbaca      = financialData.length > 0 ? financialData[0].bulan : 'Mei 2026';
+            let konversiRate      = 17.5; // dari KPI overview
+            let hotLeads          = 324;  // dari KPI overview
+            let scanHariIni       = 1845; // dari KPI overview
+
+            btn.innerHTML = '<i class="ph ph-spinner animate-spin text-base mr-2"></i> SISTEM MENGINTEGRASIKAN DATA TELEMETRI...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                diag.classList.add('hidden');
+                res.classList.remove('hidden');
+                btn.disabled = false;
+
+                // Health Score — berbasis data nyata
+                let healthScore = 70;
+                if (totalOmzet > 25000000) healthScore += 15;
+                else if (totalOmzet > 10000000) healthScore += 8;
+                if (konversiRate > 15) healthScore += 10;
+                if (hotLeads > 200) healthScore += 5;
+                healthScore = Math.min(healthScore, 99);
+                document.getElementById('ai-health-score').innerText = `${healthScore}/100`;
+
+                // Executive Summary — gabungkan data + konteks validasi
+                document.getElementById('ai-executive-summary').innerHTML =
+                    `Dari <b>${totalQty} pcs</b> kain terjual dengan omzet total <b>Rp ${totalOmzet.toLocaleString('id-ID')}</b>, 
+                    sistem mendeteksi <b>${hotLeads} Hot Leads aktif</b> di tingkat konversi <b>${konversiRate}%</b>. 
+                    Berdasarkan validasi konteks: target Anda adalah 
+                    <span class="text-satria-gold font-bold uppercase">${selectedGoal}</span>, 
+                    segmen utama <span class="text-satria-verified font-bold">${selectedSegmen}</span>, 
+                    dengan kendala utama di area <span class="text-satria-gold font-bold">${selectedKendala}</span>.`;
+
+                // PILAR 1 — PEMASARAN: gabungkan data scan + channel + segmen
+                let pilar1 = '';
+                if (selectedGoal === 'konversi') {
+                    if (selectedChannel === 'sosmed')
+                        pilar1 = `Dari ${hotLeads} Hot Leads yang terdeteksi, fokus WhatsApp Order Bot pada jam aktif konsumen pukul <b>18:00–21:00</b> (puncak trafik scan). Karena Anda aktif di media sosial, buat konten Reels yang menampilkan proses scan NFC langsung di produk — trafik organik terbukti efektif mengonversi segmen <b>${selectedSegmen}</b>.`;
+                    else if (selectedChannel === 'marketplace')
+                        pilar1 = `${hotLeads} Hot Leads Anda belum dimaksimalkan. Arahkan deskripsi produk di Tokopedia/Shopee untuk menyebut "dilengkapi NFC SATRIA" sebagai USP — ini membedakan Anda dari 72.250 kontainer batik impor yang tidak memiliki autentikasi.`;
+                    else
+                        pilar1 = `Trafik scan ${scanHariIni} per hari menandakan minat tinggi, tapi ${hotLeads} Hot Leads tidak dikonversi karena hanya mengandalkan galeri fisik. Prioritas: aktifkan minimal satu kanal digital (WhatsApp Catalog atau Instagram Shop) sebelum hari ke-7.`;
+                } else if (selectedGoal === 'trafik') {
+                    pilar1 = `Scan rate ${scanHariIni}/hari sudah kuat di Yogyakarta (45%). Untuk skalanya, distribusikan hangtag NFC ke 3 hotel butik mitra di Bali (15% trafik saat ini) — potensi kenaikan scan 2x lipat dalam 30 hari dari segmen <b>${selectedSegmen}</b> yang sudah organik masuk.`;
+                } else {
+                    pilar1 = `Untuk cuci gudang, manfaatkan ${hotLeads} Hot Leads yang sudah ada dengan penawaran bundling eksklusif "scan-to-get-discount" — konsumen yang tap NFC mendapat harga khusus. Ini tidak butuh anggaran iklan, hanya aktivasi data Hot Leads yang sudah dimiliki.`;
+                }
+                document.getElementById('ai-pilar1-desc').innerHTML = pilar1;
+
+                // PILAR 2 — PRODUKSI: berbasis stok + data motif terlaris
+                let pilar2 = '';
+                if (selectedStok === 'habis')
+                    pilar2 = `Parang Barong memuncaki scan pasar di 850 klik namun stok Anda hampir habis — ini gap demand-supply yang kritis. Alokasikan <b>70% bahan baku</b> (malam + kain mori) untuk restock varian ini segera. Omzet bulan terakhir Rp ${omzetBulanTerakhir.toLocaleString('id-ID')} membuktikan margin tersedia untuk produksi darurat.`;
+                else if (selectedStok === 'cukup')
+                    pilar2 = `Stok Parang Barong masih cukup — manfaatkan momen ini untuk mulai produksi Megamendung (620 scan, posisi #2) agar tidak ada jeda pasokan saat Parang Barong habis. Pola ini menjaga konversi tetap aktif sepanjang bulan.`;
+                else
+                    pilar2 = `Stok Parang Barong menumpuk padahal permintaan pasar tinggi (850 scan). Kemungkinan bottleneck ada di harga atau visibilitas, bukan demand. Coba strategi harga diferensial: konsumen yang memverifikasi via NFC mendapat akses harga lebih baik — ini mengonversi stok tanpa merusak brand premium.`;
+                document.getElementById('ai-pilar2-desc').innerHTML = pilar2;
+
+                // PILAR 4 — FINANSIAL: berbasis omzet + profit nyata
+                let pilar4 = '';
+                let profitBersih = Math.round(omzetBulanTerakhir * 0.6);
+                if (selectedKendala === 'modal')
+                    pilar4 = `Dengan laba bersih estimasi <b>Rp ${profitBersih.toLocaleString('id-ID')}</b> di ${bulanTerbaca}, tahan ekspansi fisik. Alokasikan 80% profit operasional untuk dana produksi restock, 20% untuk biaya NFC tag (Rp 3.000–5.000/tag × estimasi batch berikutnya). Biaya tag per produk jauh lebih kecil dari kenaikan harga jual yang bisa dikenakan karena autentikasi.`;
+                else if (selectedKendala === 'persaingan')
+                    pilar4 = `Batik imitasi menekan harga pasar, tapi data Anda menunjukkan konversi ${konversiRate}% yang sehat — artinya segmen Anda sudah menghargai keaslian. Naikkan harga jual 10–15% dan eksplisit cantumkan "Terautentikasi NFC SATRIA" sebagai justifikasi premium. Total omzet Rp ${totalOmzet.toLocaleString('id-ID')} membuktikan pasar premium ini nyata.`;
+                else
+                    pilar4 = `Alokasikan <b>Rp ${Math.round(omzetBulanTerakhir * 0.1).toLocaleString('id-ID')}</b> (10% omzet ${bulanTerbaca}) untuk edukasi konsumen: cetak panduan scan ukuran kartu nama yang disertakan di setiap produk. Investasi ini akan menurunkan hambatan edukasi NFC dan secara langsung menaikkan konversi dari ${hotLeads} Hot Leads yang sudah ada.`;
+                document.getElementById('ai-pilar4-desc').innerHTML = pilar4;
+
+                // ROADMAP STEP 2 — berdasarkan goal
+                let roadmapStep2 = '';
+                if (selectedGoal === 'konversi')
+                    roadmapStep2 = `Kirim pesan WhatsApp personal ke seluruh Hot Leads terdeteksi dengan penawaran waktu terbatas. Gunakan data jam aktif (18:00–21:00) untuk timing pengiriman pesan — open rate pesan malam hari 40% lebih tinggi.`;
+                else if (selectedGoal === 'trafik')
+                    roadmapStep2 = `Distribusikan NFC tag ke 3 titik baru: mitra hotel, pusat oleh-oleh, dan stan pameran terdekat. Setiap titik baru berpotensi menambah 50–150 scan organik per minggu tanpa biaya iklan.`;
+                else
+                    roadmapStep2 = `Aktifkan promo bundling khusus: setiap pembelian 2 produk via scan NFC mendapat diskon 15%. Data Hot Leads ${hotLeads} adalah target pertama — mereka sudah menunjukkan minat, tinggal dikonversi dengan insentif yang tepat.`;
+                document.getElementById('ai-roadmap-step2').innerHTML = roadmapStep2;
+
+                // Update preview omzet di telemetry box
+                document.getElementById('ai-preview-omzet').innerText = `Rp ${totalOmzet.toLocaleString('id-ID')}`;
+
+                showToast('Analisis Kontekstual AI Selesai — Data + Validasi Terintegrasi!');
+            }, 1800);
+        }
+        function resetAi() {
+            document.getElementById('ai-diagnostic').classList.remove('hidden');
+            document.getElementById('ai-results').classList.add('hidden');
+            document.getElementById('btn-process-ai').innerHTML = '<i class="ph ph-lightning text-base mr-2"></i> INTEGRASIKAN DATA & ANALISIS REAKTIF';
+            document.getElementById('main-scroll').scrollTo({top:0, behavior:'smooth'});
+        }
+
+        // --- FLOATING FEEDBACK UTILITIES & NFC HARDWARE SIMULATOR ---
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = message;
+            toast.classList.remove('translate-y-32', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-32', 'opacity-0'), 3000);
+        }
+
+        function checkUIDInput() {
+            const val = document.getElementById('input-uid').value;
+            const step2Box = document.getElementById('step-2-box');
+            const genBtn = document.getElementById('btn-generate');
+            if(val.length > 5) { 
+                step2Box.classList.remove('opacity-30', 'grayscale'); 
+                genBtn.disabled = false; 
+            } else { 
+                step2Box.classList.add('opacity-30', 'grayscale'); 
+                genBtn.disabled = true; 
+            }
+        }
+
+        function simulateReadUID() {
+            const btn = document.getElementById('btn-read-uid');
+            btn.innerHTML = '<i class="ph ph-spinner animate-spin text-base mr-2"></i> MEMINDAI SIGNAL RADIAL CHIP...';
+            setTimeout(() => {
+                document.getElementById('input-uid').value = '04:82:61:9A:F1:C3';
+                checkUIDInput(); 
+                btn.innerHTML = '<i class="ph ph-check-circle-fill text-base mr-2 text-satria-verified"></i> UID HARDWARE SECURELY CAPTURED';
+                showToast("Antena Web-NFC Berhasil Menangkap UID Chip!");
+            }, 1000);
+        }
+
+        function simulateGenerate() {
+            const btn = document.getElementById('btn-generate');
+            btn.innerHTML = '<i class="ph ph-spinner animate-spin text-base mr-2"></i> QUANTUM ENCRYPTING CLOUD TOKEN...';
+            setTimeout(() => {
+                btn.classList.add('hidden');
+                document.getElementById('token-result').classList.remove('hidden');
+                document.getElementById('btn-write').classList.remove('hidden');
+                showToast("Token Kriptografi Cloud Berhasil Terbuat!");
+            }, 1200);
+        }
+
+        function saveProduct() {
+            const motif = document.getElementById('input-motif').value || 'Batik Varian Baru';
+            const jenis = document.getElementById('input-jenis').value;
+            const uid = document.getElementById('input-uid').value;
+            
+            const newRowHtml = `
+                <tr class="hover:bg-white/5 transition duration-150 bg-satria-teal/5">
+                    <td class="p-5"><p class="font-bold text-white">${motif} <span class="bg-satria-gold text-black text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-md ml-1.5 shadow-sm">NEW</span></p><p class="text-xs text-satria-muted mt-0.5">${jenis}</p></td>
+                    <td class="p-5 font-mono text-xs uppercase text-satria-teal tracking-widest">${uid}</td>
+                    <td class="p-5"><span class="bg-satria-verified/10 text-satria-verified border border-satria-verified/20 px-2.5 py-1 rounded-xl text-xs font-semibold flex items-center w-max gap-1"><i class="ph ph-shield-check"></i> Terlindungi</span></td>
+                    <td class="p-5 text-center"><a href="#" class="inline-flex w-9 h-9 items-center justify-center bg-white/5 rounded-xl text-satria-gold hover:bg-satria-gold hover:text-black transition duration-300"><i class="ph ph-arrow-square-out text-lg"></i></a></td>
+                    <td class="p-5 text-right"><button class="w-9 h-9 rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition flex items-center justify-center ml-auto"><i class="ph ph-trash text-lg"></i></button></td>
+                </tr>`;
+            
+            document.getElementById('product-list').insertAdjacentHTML('afterbegin', newRowHtml);
+            document.getElementById('kpi-total').innerText = parseInt(document.getElementById('kpi-total').innerText) + 1;
+            
+            // Clean Form Inputs state
+            document.getElementById('input-uid').value = '';
+            document.getElementById('input-motif').value = '';
+            document.getElementById('btn-write').classList.add('hidden');
+            document.getElementById('token-result').classList.add('hidden');
+            document.getElementById('btn-generate').classList.remove('hidden');
+            document.getElementById('btn-generate').innerHTML = '<i class="ph ph-lock-key text-base"></i> GENERATE CLOUD SECURITY TOKEN';
+            document.getElementById('btn-read-uid').innerHTML = '<i class="ph ph-wifi-high text-base text-satria-teal"></i> AUTO-SCAN VIA WEB NFC API';
+            checkUIDInput();
+            showToast("Produk Budaya Sukses Dikunci & Disinkronisasi!");
+        }
+
+        function simulateSaveSettings() {
+            const btn = document.querySelector('#tab-F button.bg-satria-teal');
+            const originalInner = btn.innerHTML;
+            btn.innerHTML = '<i class="ph ph-spinner animate-spin text-lg"></i> MENYINKRONKAN DATA CONFIG...';
+            setTimeout(() => { 
+                btn.innerHTML = originalInner; 
+                showToast("Profil Toko & Parameter Keamanan Diperbarui!"); 
+            }, 900);
+        }
+
+        // --- GLOBAL INITIALIZATION CHART DATA MATRIX WITH THEME COLOR PALETTE ---
+        function initCharts() {
+            if(chartsInitialized) return;
+            
+            Chart.defaults.color = '#9ca3af';
+            Chart.defaults.font.family = 'Plus Jakarta Sans';
+            Chart.defaults.font.size = 11;
+            const gridConfig = { color: 'rgba(48, 75, 122, 0.15)', drawTicks: false };
+
+            // Tab A: Overview Line Track Chart
+            const ctxOver = document.getElementById('chartOverview');
+            if(ctxOver) {
+                new Chart(ctxOver.getContext('2d'), {
+                    type: 'line',
+                    data: { 
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei'], 
+                        datasets: [
+                            { label: 'Traffic Scan NFC', data: [1100, 1350, 1250, 1600, 1845], borderColor: '#2595a3', backgroundColor: 'rgba(37, 149, 163, 0.12)', fill: true, tension: 0.4, borderWidth: 3 }, 
+                            { label: 'Hot Leads', data: [180, 220, 200, 280, 324], borderColor: '#dbb13b', borderDash: [6, 4], backgroundColor: 'transparent', tension: 0.4, borderWidth: 2 }
+                        ] 
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { boxWidth: 12, padding: 20 } } }, scales: { y: { grid: gridConfig, border: {display: false} }, x: { grid: {display: false} } } }
+                });
+            }
+
+            // Tab E: Financial Bar Chart
+            const ctxFin = document.getElementById('chartFinance');
+            if(ctxFin) {
+                chartFinanceInstance = new Chart(ctxFin.getContext('2d'), {
+                    type: 'bar',
+                    data: { labels: [], datasets: [{ label: 'Omzet Kotor', data: [], backgroundColor: 'rgba(48, 75, 122, 0.5)', borderRadius: 6 }, { label: 'Laba Bersih', data: [], backgroundColor: '#56bca4', borderRadius: 6 }] },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { boxWidth: 12 } } }, scales: { y: { grid: gridConfig, border: {display: false} }, x: { grid: { display: false } } } }
+                });
+            }
+
+            // Tab C: Motif Best Seller Horizontal/Vertical Bars
+            const ctxBar = document.getElementById('chartBar');
+            if(ctxBar) {
+                new Chart(ctxBar.getContext('2d'), {
+                    type: 'bar',
+                    data: { labels: ['Parang Barong', 'Megamendung', 'Kawung', 'Sido Mukti'], datasets: [{ data: [850, 620, 410, 290], backgroundColor: ['#dbb13b', '#2595a3', '#56bca4', '#304b7a'], borderRadius: 6 }] },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { grid: gridConfig, border: {display: false} }, x: { grid: { display: false } } } }
+                });
+            }
+
+            // Tab C: Time Frequency Dense Chart
+            const ctxTime = document.getElementById('chartTime');
+            if(ctxTime) {
+                new Chart(ctxTime.getContext('2d'), {
+                    type: 'line',
+                    data: { labels: ['06:00', '09:00', '12:00', '15:00', '18:00', '21:00'], datasets: [{ label: 'Volume Density Scan', data: [15, 80, 150, 120, 210, 380], borderColor: '#56bca4', backgroundColor: 'rgba(86, 188, 164, 0.08)', tension: 0.4, fill: true, borderWidth: 3 }] },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { grid: gridConfig, border: {display: false} }, x: { grid: { display: false } } } }
+                });
+            }
+
+            chartsInitialized = true;
+            renderFinanceSection(financialData);
+        }
+        // Dynamic date header
+        document.getElementById('header-date').innerText =
+        new Date().toLocaleDateString('id-ID', {
+            day: 'numeric', month: 'long', year: 'numeric'
+        }).toUpperCase();
+
+        document.addEventListener('DOMContentLoaded', initCharts);
+    </script>
+</body>
+</html>

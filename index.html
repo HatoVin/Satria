@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SATRIA - Autentikasi Batik Berbasis NFC & AI</title>
+    <meta name="description" content="SATRIA: platform autentikasi batik berbasis NFC dan AI untuk melindungi karya pengrajin batik Indonesia.">
+    <link rel="icon" href="satriaLogo.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        satria: {
+                            gold: '#dbb13b',
+                            verified: '#56bca4',
+                            teal: '#2595a3',
+                            blue: '#304b7a',
+                            card: '#2f325d',
+                            bg: '#0a0e2b',
+                            muted: '#9ca3af'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        cinzel: ['Cinzel', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070a1e;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(37, 149, 163, 0.22), transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(219, 177, 59, 0.14), transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(48, 75, 122, 0.15), transparent 60%);
+            background-attachment: fixed;
+        }
+        .glass-panel {
+            background: rgba(47, 50, 93, 0.3);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .glass-panel:hover { transform: translateY(-4px); border-color: rgba(219, 177, 59, 0.4); }
+    </style>
+</head>
+<body class="min-h-screen text-white font-sans flex items-center justify-center p-6">
+    <main class="w-full max-w-4xl">
+        <header class="text-center mb-10">
+            <img src="satriaLogo.jpeg" alt="Logo SATRIA" class="w-24 h-24 mx-auto object-contain rounded-2xl border border-satria-gold/30 shadow-xl shadow-satria-gold/10">
+            <h1 class="font-cinzel text-4xl md:text-5xl font-bold tracking-wider mt-5 text-satria-gold">SATRIA</h1>
+            <p class="text-sm md:text-base text-gray-300 mt-3 max-w-xl mx-auto">
+                Platform autentikasi batik berbasis <span class="text-satria-teal font-semibold">NFC</span> dan
+                <span class="text-satria-teal font-semibold">AI</span> untuk melindungi karya pengrajin batik Indonesia.
+            </p>
+        </header>
+
+        <section class="grid gap-5 md:grid-cols-3">
+            <a href="KONSUMEN.html" class="glass-panel rounded-2xl p-6 block">
+                <i class="ph ph-shield-check text-3xl text-satria-verified"></i>
+                <h2 class="font-bold text-lg mt-3">Verifikasi Batik</h2>
+                <p class="text-xs text-gray-400 mt-1.5">Untuk konsumen: cek keaslian kain batik dan lihat cerita di balik motifnya.</p>
+                <span class="inline-flex items-center gap-1 text-xs font-semibold text-satria-gold mt-4">Buka halaman <i class="ph ph-arrow-right"></i></span>
+            </a>
+            <a href="LOGIN.html" class="glass-panel rounded-2xl p-6 block">
+                <i class="ph ph-sign-in text-3xl text-satria-gold"></i>
+                <h2 class="font-bold text-lg mt-3">Masuk Merchant</h2>
+                <p class="text-xs text-gray-400 mt-1.5">Untuk pengrajin dan galeri: kelola produk, tag NFC, dan analitik penjualan.</p>
+                <span class="inline-flex items-center gap-1 text-xs font-semibold text-satria-gold mt-4">Masuk <i class="ph ph-arrow-right"></i></span>
+            </a>
+            <a href="REGISTER.html" class="glass-panel rounded-2xl p-6 block">
+                <i class="ph ph-user-plus text-3xl text-satria-teal"></i>
+                <h2 class="font-bold text-lg mt-3">Daftar Merchant</h2>
+                <p class="text-xs text-gray-400 mt-1.5">Belum terdaftar? Buat akun merchant baru untuk mulai melindungi produk batikmu.</p>
+                <span class="inline-flex items-center gap-1 text-xs font-semibold text-satria-gold mt-4">Daftar <i class="ph ph-arrow-right"></i></span>
+            </a>
+        </section>
+
+        <footer class="mt-10 text-center">
+            <p class="text-[10px] text-gray-500 tracking-wider">&copy; 2026 SATRIA. Prototipe untuk keperluan kompetisi dan pembelajaran.</p>
+        </footer>
+    </main>
+</body>
+</html>

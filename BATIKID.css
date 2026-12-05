@@ -1,0 +1,74 @@
+:root {
+    --color-gold: #dbb13b;
+    --color-verified: #56bca4;
+    --color-teal: #2595a3;
+    --color-blue: #304b7a;
+    --color-card: #2f325d;
+    --color-bg: #0a0e2b;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #070a1e; /* Warna dasar biru gelap yang pekat */
+    
+    /* ANTI-FLAT: Perpaduan 3 layer pendaran cahaya (Teal, Gold, Blue) + Corak Tenun Benang Mas */
+    background-image: 
+        radial-gradient(circle at 15% 20%, rgba(37, 149, 163, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(219, 177, 59, 0.14), transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(48, 75, 122, 0.15), transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg stroke='%23dbb13b' stroke-width='0.4' stroke-opacity='0.15' fill='none'%3E%3Cpath d='M40 0l40 40-40 40L0 40z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3Cpath d='M0 0l80 80M0 80L80 0'/%3E%3Cpath d='M40 10t10 10-10 10-10-10z'/%3E%3Cpath d='M40 50t10 10-10 10-10-10z'/%3E%3Cpath d='M10 40t10 10-10 10-10-10z'/%3E%3Cpath d='M50 40t10 10-10 10-10-10z'/%3E%3C/g%3E%3C/svg%3E");
+    
+    background-attachment: fixed;
+    overflow: hidden;
+}
+
+.glass-panel {
+    background: rgba(47, 50, 93, 0.3);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-input {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-input:focus {
+    border-color: var(--color-teal);
+    background: rgba(37, 149, 163, 0.05);
+    outline: none;
+    box-shadow: 0 0 15px rgba(37, 149, 163, 0.2);
+}
+
+/* Animations */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-gold {
+    0% { box-shadow: 0 0 0 0 rgba(219, 177, 59, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(219, 177, 59, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(219, 177, 59, 0); }
+}
+
+@keyframes brain-glow {
+    0%, 100% { filter: drop-shadow(0 0 5px var(--color-gold)); }
+    50% { filter: drop-shadow(0 0 20px var(--color-gold)); }
+}
+
+.animate-slide-up { animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.pulse-gold { animation: pulse-gold 2s infinite; }
+.brain-glow { animation: brain-glow 3s infinite; }
+
+/* Scale Hover for Buttons */
+button:active { transform: scale(0.95); }
+.nav-btn { transition: all 0.3s ease; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: var(--color-blue); border-radius: 10px; }

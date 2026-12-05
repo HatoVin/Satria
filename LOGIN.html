@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SATRIA - Masuk Merchant Batik</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        satria: {
+                            gold: '#dbb13b',
+                            verified: '#56bca4',
+                            teal: '#2595a3',
+                            blue: '#304b7a',
+                            card: '#2f325d',
+                            bg: '#0a0e2b',
+                            muted: '#9ca3af',
+                            danger: '#ef4444'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 1. RESET DAN STYLING UTAMA BODY */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #060919;
+            
+            /* ANTI-FLAT MULTI-LAYER GLOW & CORAK BATIK MAS */
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(37, 149, 163, 0.25), transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(219, 177, 59, 0.16), transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(48, 75, 122, 0.2), transparent 60%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg stroke='%23dbb13b' stroke-width='0.35' stroke-opacity='0.12' fill='none'%3E%3Cpath d='M30 0l30 30-30 30L0 30z'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3Ccircle cx='30' cy='30' r='14'/%3E%3Cpath d='M0 0l60 60M0 60L60 0'/%3E%3Cpath d='M30 8t6 6-6 6-6-6z'/%3E%3Cpath d='M30 40t6 6-6 6-6-6z'/%3E%3C/g%3E%3C/svg%3E");
+            
+            background-attachment: fixed;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        /* 2. PREMIUM GLASS PANEL EFFECT */
+        .premium-glass {
+            background: linear-gradient(135deg, rgba(47, 50, 93, 0.15) 0%, rgba(10, 14, 43, 0.45) 100%);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .premium-glass:hover {
+            border-color: rgba(219, 177, 59, 0.2);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 
+                        0 0 30px rgba(219, 177, 59, 0.05);
+        }
+
+        /* 3. MODERN INPUT STYLING */
+        .glass-input {
+            background: rgba(0, 0, 0, 0.3) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            color: #ffffff !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-input:focus {
+            border-color: #dbb13b !important;
+            background: rgba(219, 177, 59, 0.03) !important;
+            box-shadow: 0 0 20px rgba(219, 177, 59, 0.15);
+            outline: none;
+        }
+        
+        .input-group:focus-within i {
+            color: #dbb13b !important;
+            opacity: 1;
+        }
+
+        /* 4. ANIMASI APPERANCE */
+        @keyframes fadeInCluster {
+            from { 
+                opacity: 0; 
+                transform: scale(0.96) translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: scale(1) translateY(0); 
+            }
+        }
+        
+        .animate-appearance {
+            animation: fadeInCluster 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 relative">
+
+    <div class="absolute w-[500px] h-[500px] rounded-full bg-satria-blue/10 blur-[120px] top-1/4 left-1/4 -z-10"></div>
+    <div class="absolute w-[400px] h-[400px] rounded-full bg-satria-gold/5 blur-[100px] bottom-1/4 right-1/4 -z-10"></div>
+
+    <div class="w-full max-w-md premium-glass rounded-3xl p-10 relative z-10 animate-appearance">
+        
+        <div class="flex flex-col items-center mb-8 gap-4">
+            <img src="satriaLogo.jpeg" alt="SATRIA LOGO" class="w-20 h-20 object-contain rounded-2xl border border-satria-gold/30 shadow-xl shadow-satria-gold/10">
+            <div class="text-center">
+                <h1 class="font-cinzel text-4xl font-black tracking-[0.25em] text-white">SATRIA</h1>
+                <p class="text-[9px] uppercase tracking-[0.3em] text-satria-gold font-extrabold mt-1.5 opacity-90">Secure Administrator Portal</p>
+            </div>
+        </div>
+
+        <form onsubmit="handleLogin(event)" class="space-y-6">
+            
+            <div class="space-y-2">
+                <label for="username" class="text-xs font-bold uppercase tracking-wider text-gray-400 block pl-1">ID Pengguna</label>
+                <div class="relative input-group">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i class="ph ph-user text-gray-500 text-lg transition-colors duration-300"></i>
+                    </div>
+                    <input type="text" id="username" class="w-full h-12 rounded-xl pl-11 pr-4 text-sm placeholder-gray-500 glass-input" placeholder="Masukkan ID Pengguna" required>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <div class="flex items-center justify-between px-1">
+                    <label for="password" class="text-xs font-bold uppercase tracking-wider text-gray-400 block">Kata Sandi</label>
+                    <a href="#" onclick="alert('Silakan hubungi admin SATRIA untuk mengatur ulang kata sandi.'); return false;" class="text-[11px] font-semibold text-satria-gold hover:underline opacity-80 hover:opacity-100 transition-opacity">Lupa Kunci?</a>
+                </div>
+                <div class="relative input-group">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i class="ph ph-lock-key text-gray-500 text-lg transition-colors duration-300"></i>
+                    </div>
+                    <input type="password" id="password" class="w-full h-12 rounded-xl pl-11 pr-12 text-sm placeholder-gray-500 glass-input" placeholder="••••••••••••" required>
+                    <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-500 hover:text-satria-gold transition-colors focus:outline-none">
+                        <i id="password-toggle-icon" class="ph ph-eye text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" id="submit-btn" class="w-full h-14 bg-gradient-to-r from-satria-gold to-amber-500 text-black font-extrabold text-xs uppercase tracking-widest rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-satria-gold/10 hover:shadow-satria-gold/20 active:scale-[0.99] hover:brightness-110 transition-all mt-8">
+                <i class="ph ph-layout text-lg"></i> MASUK KE DASHBOARD
+            </button>
+        </form>
+
+        <p class="mt-6 text-center text-xs text-gray-400">
+            Belum punya akun merchant?
+            <a href="REGISTER.html" class="font-semibold text-satria-gold hover:underline">Daftar di sini</a>
+        </p>
+        <p class="mt-2 text-center text-xs text-gray-400">
+            Konsumen?
+            <a href="KONSUMEN.html" class="font-semibold text-satria-gold hover:underline">Verifikasi keaslian batik</a>
+        </p>
+
+        <div class="mt-8 pt-6 border-t border-white/5 text-center">
+            <p class="text-[10px] text-gray-500 tracking-wider font-medium">&copy; 2026 SATRIA. Hak Cipta Dilindungi Undang-Undang.</p>
+        </div>
+    </div>
+
+    <script>
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const passwordIcon = document.getElementById('password-toggle-icon');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordIcon.className = 'ph ph-eye-slash text-lg';
+            } else {
+                passwordInput.type = 'password';
+                passwordIcon.className = 'ph ph-eye text-lg';
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const btn = document.getElementById('submit-btn');
+
+            if (user === 'admin' && pass === 'satria123') {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="ph ph-spinner animate-spin text-lg"></i> MENYINKRONKAN KUNCI...';
+                btn.className = "w-full h-14 bg-satria-verified text-black font-extrabold text-xs uppercase tracking-widest rounded-xl flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all mt-8";
+
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="ph ph-check-circle text-lg"></i> AKSES DIBUKA';
+                    setTimeout(() => {
+                        window.location.href = 'BATIKID.html'; 
+                    }, 800);
+                }, 2000);
+
+            } else {
+                alert("AKSES DITOLAK!\nID Pengguna atau Kata Sandi salah/tidak terdaftar di sistem...");
+            }
+        }
+    </script>
+</body>
+</html>
