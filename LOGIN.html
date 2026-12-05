@@ -117,32 +117,33 @@
             <img src="satriaLogo.jpeg" alt="SATRIA LOGO" class="w-20 h-20 object-contain rounded-2xl border border-satria-gold/30 shadow-xl shadow-satria-gold/10">
             <div class="text-center">
                 <h1 class="font-cinzel text-4xl font-black tracking-[0.25em] text-white">SATRIA</h1>
-                <p class="text-[9px] uppercase tracking-[0.3em] text-satria-gold font-extrabold mt-1.5 opacity-90">Secure Administrator Portal</p>
+                <p class="text-[9px] uppercase tracking-[0.3em] text-satria-gold font-extrabold mt-1.5 opacity-90">Portal Merchant</p>
             </div>
         </div>
 
         <form onsubmit="handleLogin(event)" class="space-y-6">
             
             <div class="space-y-2">
-                <label for="username" class="text-xs font-bold uppercase tracking-wider text-gray-400 block pl-1">ID Pengguna</label>
+                <label for="username" class="text-xs font-bold uppercase tracking-wider text-gray-400 block pl-1">ID Pengguna / Email</label>
                 <div class="relative input-group">
                     <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                         <i class="ph ph-user text-gray-500 text-lg transition-colors duration-300"></i>
                     </div>
-                    <input type="text" id="username" class="w-full h-12 rounded-xl pl-11 pr-4 text-sm placeholder-gray-500 glass-input" placeholder="Masukkan ID Pengguna" required>
+                    <input type="text" id="username" autocomplete="username" class="w-full h-12 rounded-xl pl-11 pr-4 text-sm placeholder-gray-500 glass-input" placeholder="admin atau email yang didaftarkan" required>
                 </div>
+                <p id="login-notice" class="hidden text-[11px] text-satria-verified pl-1"></p>
             </div>
 
             <div class="space-y-2">
                 <div class="flex items-center justify-between px-1">
                     <label for="password" class="text-xs font-bold uppercase tracking-wider text-gray-400 block">Kata Sandi</label>
-                    <a href="#" onclick="alert('Silakan hubungi admin SATRIA untuk mengatur ulang kata sandi.'); return false;" class="text-[11px] font-semibold text-satria-gold hover:underline opacity-80 hover:opacity-100 transition-opacity">Lupa Kunci?</a>
+                    <a href="#" onclick="alert('Silakan hubungi admin SATRIA untuk mengatur ulang kata sandi.'); return false;" class="text-[11px] font-semibold text-satria-gold hover:underline opacity-80 hover:opacity-100 transition-opacity">Lupa kata sandi?</a>
                 </div>
                 <div class="relative input-group">
                     <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                         <i class="ph ph-lock-key text-gray-500 text-lg transition-colors duration-300"></i>
                     </div>
-                    <input type="password" id="password" class="w-full h-12 rounded-xl pl-11 pr-12 text-sm placeholder-gray-500 glass-input" placeholder="••••••••••••" required>
+                    <input type="password" id="password" autocomplete="current-password" class="w-full h-12 rounded-xl pl-11 pr-12 text-sm placeholder-gray-500 glass-input" placeholder="••••••••••••" required>
                     <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-500 hover:text-satria-gold transition-colors focus:outline-none">
                         <i id="password-toggle-icon" class="ph ph-eye text-lg"></i>
                     </button>
@@ -168,7 +169,17 @@
         </div>
     </div>
 
+    <script src="satria-store.js"></script>
     <script>
+        // Datang dari halaman Daftar → isi otomatis email yang baru dibuat
+        const registeredEmail = new URLSearchParams(location.search).get('registered');
+        if (registeredEmail) {
+            document.getElementById('username').value = registeredEmail;
+            const notice = document.getElementById('login-notice');
+            notice.innerText = 'Akun berhasil dibuat. Masukkan kata sandimu untuk masuk.';
+            notice.classList.remove('hidden');
+        }
+
         function togglePasswordVisibility() {
             const passwordInput = document.getElementById('password');
             const passwordIcon = document.getElementById('password-toggle-icon');
@@ -189,20 +200,23 @@
             const pass = document.getElementById('password').value;
             const btn = document.getElementById('submit-btn');
 
-            if (user === 'admin' && pass === 'satria123') {
+            // Cocokkan dengan akun demo + akun yang dibuat di halaman Daftar
+            const account = SatriaStore.login(user, pass);
+
+            if (account) {
                 btn.disabled = true;
-                btn.innerHTML = '<i class="ph ph-spinner animate-spin text-lg"></i> MENYINKRONKAN KUNCI...';
+                btn.innerHTML = '<i class="ph ph-spinner animate-spin text-lg"></i> MEMERIKSA AKUN...';
                 btn.className = "w-full h-14 bg-satria-verified text-black font-extrabold text-xs uppercase tracking-widest rounded-xl flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all mt-8";
 
                 setTimeout(() => {
-                    btn.innerHTML = '<i class="ph ph-check-circle text-lg"></i> AKSES DIBUKA';
+                    btn.innerHTML = '<i class="ph ph-check-circle text-lg"></i> BERHASIL MASUK';
                     setTimeout(() => {
-                        window.location.href = 'BATIKID.html'; 
-                    }, 800);
-                }, 2000);
+                        window.location.href = 'BATIKID.html';
+                    }, 500);
+                }, 800);
 
             } else {
-                alert("AKSES DITOLAK!\nID Pengguna atau Kata Sandi salah/tidak terdaftar di sistem...");
+                alert("Gagal masuk.\nID pengguna/email atau kata sandi salah.");
             }
         }
     </script>

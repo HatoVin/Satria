@@ -163,7 +163,7 @@
             <div class="flex items-start gap-3 bg-black/50 p-4 rounded-xl border border-white/5 shadow-inner">
                 <input type="checkbox" id="terms" required class="mt-1 accent-satria-teal">
                 <label for="terms" class="text-[10px] text-satria-ice/80 leading-relaxed font-medium">
-                    Saya berkomitmen menjaga orisinalitas karya budaya dan bersedia melakukan enkripsi sertifikat otentisitas digital pada chip NFC tekstil SATRIA sesuai regulasi ekosistem.
+                    Saya berkomitmen menjaga orisinalitas karya budaya dan bersedia mendaftarkan setiap kain ke tag NFC SATRIA sesuai ketentuan yang berlaku.
                 </label>
             </div>
 
@@ -175,12 +175,13 @@
 
         <div class="text-center mt-8 pt-5 border-t border-white/5">
             <p class="text-xs text-satria-muted font-medium">
-                Sudah memiliki lisensi admin? 
-                <a href="LOGIN.html" class="text-satria-gold hover:text-white font-extrabold uppercase tracking-widest ml-1.5 text-[11px] transition-colors">Masuk Log Di Sini</a>
+                Sudah punya akun merchant?
+                <a href="LOGIN.html" class="text-satria-gold hover:text-white font-extrabold uppercase tracking-widest ml-1.5 text-[11px] transition-colors">Masuk di sini</a>
             </p>
         </div>
     </div>
 
+    <script src="satria-store.js"></script>
     <script>
         function togglePasswordVisibility(inputId, iconId) {
             const input = document.getElementById(inputId);
@@ -201,24 +202,39 @@
             const confirmPassword = document.getElementById('confirm-password').value;
             const btn = document.getElementById('submit-btn');
 
+            if (password.length < 6) {
+                alert("Kata sandi minimal 6 karakter.");
+                return;
+            }
             if (password !== confirmPassword) {
-                alert("Kesalahan Validasi:\nKata sandi baru dan konfirmasi kata sandi tidak cocok!");
+                alert("Kata sandi dan konfirmasi kata sandi tidak cocok.");
+                return;
+            }
+
+            const email = document.getElementById('email').value.trim().toLowerCase();
+
+            // Simpan akun (simulasi di browser) supaya bisa dipakai login
+            const created = SatriaStore.registerAccount({
+                username: email,
+                password,
+                name: document.getElementById('merchant-name').value.trim(),
+                region: document.getElementById('region').value.trim()
+            });
+            if (!created) {
+                alert("Email ini sudah terdaftar. Silakan masuk, atau pakai email lain.");
                 return;
             }
 
             btn.disabled = true;
-            btn.innerHTML = '<i class="ph ph-spinner animate-spin text-lg"></i> MEMBUAT KUNCI ASIMETRIS...';
+            btn.innerHTML = '<i class="ph ph-spinner animate-spin text-lg"></i> MEMBUAT AKUN...';
             btn.className = "w-full h-14 bg-satria-verified text-black font-extrabold text-xs uppercase tracking-widest rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-satria-verified/30 transition-all mt-4";
 
             setTimeout(() => {
-                btn.innerHTML = '<i class="ph ph-key text-lg"></i> MENDAFTARKAN MERCHANT DI CLOUD...';
-                
+                btn.innerHTML = '<i class="ph ph-check-circle text-lg"></i> AKUN BERHASIL DIBUAT';
                 setTimeout(() => {
-                    btn.innerHTML = '<i class="ph ph-check-circle text-lg"></i> REGISTRASI BERHASIL';
-                    alert("Registrasi Berhasil!\nAkun merchant baru Anda telah terdaftar di enkripsi enkripsi aman SATRIA. Silakan masuk menggunakan kredensial tersebut.");
-                    window.location.href = 'LOGIN.html';
-                }, 1200);
-            }, 1200);
+                    window.location.href = 'LOGIN.html?registered=' + encodeURIComponent(email);
+                }, 600);
+            }, 900);
         }
     </script>
 </body>
